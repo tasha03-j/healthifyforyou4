@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthifyYou — Your AI-Powered Health & Fitness Companion</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#00C853',
+            navy: '#1A1A2E',
+            accent: '#BFFF00',
+            darkpurple: '#301934'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111122;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00C853;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #BFFF00;
+    }
+
+    /* Scroll Animation Styles */
+    .fade-in-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-in-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Ambient Glow Effects */
+    .glow-blob {
+      filter: blur(120px);
+      z-index: 1;
+    }
+
+    /* Input focus styling */
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #00C853;
+      box-shadow: 0 0 0 2px rgba(0, 200, 83, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] font-sans text-gray-800 min-h-screen overflow-x-hidden selection:bg-primary selection:text-white">
+
+  <!-- ============================================ -->
+  <!--             VIEW 1 — LANDING PAGE            -->
+  <!-- ============================================ -->
+  <div id="view-landing" class="block opacity-100 transition-opacity duration-300">
+    
+    <!-- Header / Sticky Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-white/80 border-b border-gray-200/50 transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="w-10 h-10 bg-gradient-to-tr from-primary to-accent rounded-xl flex items-center justify-center text-navy font-bold text-xl shadow-md shadow-primary/10 group-hover:scale-105 transition-transform">
+            <i data-lucide="shield-check" class="w-6 h-6 text-navy"></i>
+          </div>
+          <span class="font-poppins font-bold text-2xl tracking-tight text-navy">
+            Healthify<span class="text-primary font-extrabold">You</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+          <a href="#features" class="hover:text-primary transition-colors">Features</a>
+          <a href="#how-it-works" class="hover:text-primary transition-colors">How It Works</a>
+          <a href="#pricing" class="hover:text-primary transition-colors">Pricing</a>
+          <a href="#testimonials" class="hover:text-primary transition-colors">Testimonials</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-4">
+          <button onclick="switchToApp()" id="nav-cta" class="px-6 py-2.5 bg-primary text-white font-bold text-sm rounded-xl hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-md shadow-primary/15">
+            Get Started
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-toggle" class="md:hidden p-2 text-gray-600 hover:text-navy" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-white border-b border-gray-200/50 shadow-xl flex-col p-6 gap-4 text-center z-40 animate-fade-in">
+        <a href="#features" onclick="toggleMobileMenu()" class="block py-2 text-gray-600 hover:text-primary font-bold">Features</a>
+        <a href="#how-it-works" onclick="toggleMobileMenu()" class="block py-2 text-gray-600 hover:text-primary font-bold">How It Works</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="block py-2 text-gray-600 hover:text-primary font-bold">Pricing</a>
+        <a href="#testimonials" onclick="toggleMobileMenu()" class="block py-2 text-gray-600 hover:text-primary font-bold">Testimonials</a>
+        <hr class="border-gray-100 my-2">
+        <button onclick="switchToApp(); toggleMobileMenu();" class="w-full py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-colors">
+          Get Started
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen pt-32 pb-20 flex items-center justify-center bg-gradient-to-b from-[#F8F9FA] via-white to-[#F8F9FA] overflow-hidden">
+      <!-- Glow Blobs -->
+      <div class="absolute top-1/4 left-1/4 w-[300px] h-[300px] rounded-full bg-primary/5 glow-blob"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-accent/5 glow-blob"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Left Info -->
+        <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white border border-gray-200 rounded-full text-xs font-semibold text-primary tracking-wide uppercase shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4 text-primary animate-pulse"></i>
+            Next-Gen Personal Fitness Engine
+          </div>
+          <h1 class="font-poppins font-extrabold text-4xl sm:text-5xl lg:text-6xl text-navy leading-tight tracking-tight">
+            Your AI-Powered <br>
+            <span class="bg-gradient-to-r from-primary to-emerald-600 bg-clip-text text-transparent">Health Companion</span>
+          </h1>
+          <p class="text-gray-500 text-lg sm:text-xl max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Transform your health, streamline your training routines, and master your meals with hyper-personalized plans built continuously by our intelligence engine.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+            <button onclick="switchToApp()" class="w-full sm:w-auto px-8 py-4 bg-primary text-white font-bold text-base rounded-xl hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/15 flex items-center justify-center gap-2">
+              Get Started For Free
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+            <a href="#features" class="w-full sm:w-auto px-8 py-4 bg-white border border-gray-200 text-gray-700 font-bold text-base rounded-xl hover:bg-gray-50 transition-colors text-center flex items-center justify-center gap-2 shadow-sm">
+              Explore Features
+            </a>
+          </div>
+          <!-- Trust badge -->
+          <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-gray-400">
+            <div class="flex items-center gap-2 font-medium">
+              <i data-lucide="shield" class="w-4 h-4 text-primary"></i> GDPR Protected
+            </div>
+            <div class="flex items-center gap-2 font-medium">
+              <i data-lucide="clock" class="w-4 h-4 text-primary"></i> Instant Generation
+            </div>
+            <div class="flex items-center gap-2 font-medium">
+              <i data-lucide="heart" class="w-4 h-4 text-primary"></i> HIPAA Compliant
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Graphic (Interactive Dashboard mockup) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative bg-white border border-gray-200/60 rounded-3xl p-6 shadow-xl shadow-gray-200/40 space-y-6">
+            <!-- Header of card -->
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <i data-lucide="activity" class="w-5 h-5 text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="text-navy font-bold text-sm">Health Score</h4>
+                  <p class="text-xs text-gray-400">AI Analysis Active</p>
+                </div>
+              </div>
+              <span class="px-2 py-1 bg-accent/20 text-emerald-700 rounded-md text-[10px] font-bold uppercase tracking-wider">Optimal</span>
+            </div>
+
+            <!-- Stats grid inside hero -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 bg-[#F8F9FA] border border-gray-100 rounded-2xl text-center space-y-1">
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Daily Steps</p>
+                <h3 class="text-2xl font-bold text-navy tracking-tight">8,421</h3>
+                <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-2">
+                  <div class="bg-primary h-full rounded-full" style="width: 84%"></div>
+                </div>
+              </div>
+              <div class="p-4 bg-[#F8F9FA] border border-gray-100 rounded-2xl text-center space-y-1">
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Calories Burned</p>
+                <h3 class="text-2xl font-bold text-navy tracking-tight">584 kcal</h3>
+                <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-2">
+                  <div class="bg-accent h-full rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Workout Progression (SVG Mock Chart) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-500 font-medium">Weekly Target Achievement</span>
+                <span class="text-primary font-bold">92%</span>
+              </div>
+              <div class="h-16 flex items-end justify-between gap-2 px-1">
+                <div class="w-full bg-gray-100 h-[40%] rounded-sm" title="Mon"></div>
+                <div class="w-full bg-gray-100 h-[60%] rounded-sm" title="Tue"></div>
+                <div class="w-full bg-gray-100 h-[50%] rounded-sm" title="Wed"></div>
+                <div class="w-full bg-gray-100 h-[75%] rounded-sm" title="Thu"></div>
+                <div class="w-full bg-[#00C853]/20 h-[85%] rounded-sm" title="Fri"></div>
+                <div class="w-full bg-[#00C853] h-[95%] rounded-sm animate-pulse" title="Sat"></div>
+                <div class="w-full bg-[#00C853]/40 h-[70%] rounded-sm" title="Sun"></div>
+              </div>
+            </div>
+
+            <!-- Heart rate ticker card -->
+            <div class="flex items-center justify-between p-3.5 bg-[#00C853]/5 border border-[#00C853]/15 rounded-2xl">
+              <div class="flex items-center gap-3">
+                <i data-lucide="heart" class="w-5 h-5 text-primary animate-pulse"></i>
+                <span class="text-sm text-navy font-semibold">Real-Time Wearable Syncing</span>
+              </div>
+              <span class="text-xs font-mono text-primary font-bold">72 BPM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Grid Section -->
+    <section id="features" class="py-24 max-w-7xl mx-auto px-6 bg-transparent">
+      <div class="text-center space-y-4 mb-16 fade-in-on-scroll">
+        <h2 class="font-poppins font-extrabold text-3xl sm:text-4xl text-navy">
+          Architected with <span class="text-primary">Core AI Engines</span>
+        </h2>
+        <p class="text-gray-500 max-w-2xl mx-auto text-base font-medium">
+          Our specialized algorithms analyze nutrition logs, physiological stats, and workout metrics to adapt your schedule in real time.
+        </p>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl hover:shadow-xl hover:shadow-gray-200/40 hover:-translate-y-1 transition-all duration-300 group shadow-sm fade-in-on-scroll">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="dumbbell" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2 group-hover:text-primary transition-colors">AI Workout Planner</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Dynamic, multi-split fitness programs tailored to your current performance markers, muscle recovery speeds, and target weights.
+          </p>
+        </div>
+        <!-- Card 2 -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl hover:shadow-xl hover:shadow-gray-200/40 hover:-translate-y-1 transition-all duration-300 group shadow-sm fade-in-on-scroll">
+          <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="apple" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2 group-hover:text-primary transition-colors">Smart Calorie Tracker</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Log raw meals instantly. Our vision and processing AI breaks down complete macronutrients, glycemic loads, and digestion profiles.
+          </p>
+        </div>
+        <!-- Card 3 -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl hover:shadow-xl hover:shadow-gray-200/40 hover:-translate-y-1 transition-all duration-300 group shadow-sm fade-in-on-scroll">
+          <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2 group-hover:text-primary transition-colors">Smart Dashboard</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Consolidate and monitor sleep scores, hydration, daily steps, and cardiac recovery times in one clean, unified interactive panel.
+          </p>
+        </div>
+        <!-- Card 4 -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl hover:shadow-xl hover:shadow-gray-200/40 hover:-translate-y-1 transition-all duration-300 group shadow-sm fade-in-on-scroll">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2 group-hover:text-primary transition-colors">AI Coach Fitbit</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Seamlessly links to Fitbit devices, translating raw cardiac beats and sleep metrics into active voice and text workout modifications.
+          </p>
+        </div>
+        <!-- Card 5 -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl hover:shadow-xl hover:shadow-gray-200/40 hover:-translate-y-1 transition-all duration-300 group shadow-sm fade-in-on-scroll">
+          <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="trending-up" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2 group-hover:text-primary transition-colors">Progress Analytics</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Beautiful analytics charts documenting muscle weight changes, average step consistency, and long-term hydration metrics.
+          </p>
+        </div>
+        <!-- Card 6 -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl hover:shadow-xl hover:shadow-gray-200/40 hover:-translate-y-1 transition-all duration-300 group shadow-sm fade-in-on-scroll">
+          <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:scale-110 transition-transform">
+            <i data-lucide="mail" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2 group-hover:text-primary transition-colors">Email Reports</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            A weekly personalized digest detailing performance gaps, vitamin allocations, and specific workout targets for the coming week.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How-It-Works Timeline Section -->
+    <section id="how-it-works" class="py-24 bg-white border-y border-gray-200/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center space-y-4 mb-20 fade-in-on-scroll">
+          <h2 class="font-poppins font-extrabold text-3xl sm:text-4xl text-navy">
+            Four Steps to <span class="text-primary">Full Transformation</span>
+          </h2>
+          <p class="text-gray-500 max-w-2xl mx-auto text-base font-medium">
+            Simple onboarding and deep wearable integration establish your foundational profile instantly.
+          </p>
+        </div>
+
+        <!-- Vertical and Horizontal Stepper Timeline -->
+        <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Connector Line (desktop) -->
+          <div class="hidden md:block absolute top-[2.25rem] left-1/8 right-1/8 h-0.5 bg-gradient-to-r from-primary/30 to-accent/30 z-0"></div>
+
+          <!-- Step 1 -->
+          <div class="relative text-center space-y-4 z-10 fade-in-on-scroll">
+            <div class="w-18 h-18 bg-white border-2 border-primary rounded-full flex items-center justify-center text-primary text-xl font-bold font-poppins mx-auto shadow-md">
+              01
+            </div>
+            <h3 class="text-lg font-bold text-navy">Create Profile</h3>
+            <p class="text-gray-500 text-xs sm:text-sm px-4 leading-relaxed">
+              Enter height, weight, daily activity levels, and custom physical health goals.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative text-center space-y-4 z-10 fade-in-on-scroll">
+            <div class="w-18 h-18 bg-white border-2 border-accent rounded-full flex items-center justify-center text-emerald-700 text-xl font-bold font-poppins mx-auto shadow-md">
+              02
+            </div>
+            <h3 class="text-lg font-bold text-navy">Connect Devices</h3>
+            <p class="text-gray-500 text-xs sm:text-sm px-4 leading-relaxed">
+              Sync Fitbit, Apple Health, or Garmin devices to fetch raw metric baselines.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative text-center space-y-4 z-10 fade-in-on-scroll">
+            <div class="w-18 h-18 bg-white border-2 border-primary rounded-full flex items-center justify-center text-primary text-xl font-bold font-poppins mx-auto shadow-md">
+              03
+            </div>
+            <h3 class="text-lg font-bold text-navy">Deploy AI Plans</h3>
+            <p class="text-gray-500 text-xs sm:text-sm px-4 leading-relaxed">
+              Instantly fetch calorie target splits, recipes, and specialized training routines.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative text-center space-y-4 z-10 fade-in-on-scroll">
+            <div class="w-18 h-18 bg-white border-2 border-accent rounded-full flex items-center justify-center text-emerald-700 text-xl font-bold font-poppins mx-auto shadow-md">
+              04
+            </div>
+            <h3 class="text-lg font-bold text-navy">Adapt & Track</h3>
+            <p class="text-gray-500 text-xs sm:text-sm px-4 leading-relaxed">
+              Submit food entries and complete tasks. The algorithm adjusts workouts weekly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Tier Pricing -->
+    <section id="pricing" class="py-24 max-w-7xl mx-auto px-6">
+      <div class="text-center space-y-4 mb-16 fade-in-on-scroll">
+        <h2 class="font-poppins font-extrabold text-3xl sm:text-4xl text-navy">
+          Choose Your <span class="text-primary">Plan Tier</span>
+        </h2>
+        <p class="text-gray-500 max-w-2xl mx-auto text-base font-medium">
+          Start for free, then upgrade as your fitness targets and data metrics expand.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <!-- Plan 1: Free -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl flex flex-col justify-between space-y-8 shadow-sm hover:shadow-lg transition-all duration-300 fade-in-on-scroll text-navy">
+          <div>
+            <span class="text-sm text-gray-400 font-bold tracking-wider uppercase">Free Tier</span>
+            <div class="flex items-baseline gap-1 mt-4">
+              <span class="text-4xl font-extrabold text-navy font-poppins">$0</span>
+              <span class="text-gray-400 text-xs font-semibold">/ month</span>
+            </div>
+            <p class="text-gray-500 text-sm mt-4 leading-relaxed">Perfect core utility for starting step and calorie logs.</p>
+            <ul class="space-y-4 mt-8 border-t border-gray-100 pt-6 text-sm text-gray-600">
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Standard Workout Splits
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Standard Calorie Counter
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Manual Metric Trackers
+              </li>
+              <li class="flex items-center gap-3 text-gray-300">
+                <i data-lucide="x" class="w-4 h-4 text-gray-300"></i> Wearable Auto-Sync
+              </li>
+            </ul>
+          </div>
+          <button onclick="switchToApp()" class="w-full py-3 border border-gray-200 hover:border-primary text-gray-700 hover:text-white font-bold rounded-xl hover:bg-primary transition-all shadow-sm">
+            Get Started
+          </button>
+        </div>
+
+        <!-- Plan 2: Pro (Most Popular) -->
+        <div class="p-8 bg-[#1A1A2E] text-white rounded-3xl flex flex-col justify-between space-y-8 relative transform md:-translate-y-4 shadow-xl shadow-navy/15 border border-primary fade-in-on-scroll">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white font-extrabold text-xs uppercase tracking-widest rounded-full shadow-md">
+            Most Popular
+          </div>
+          <div>
+            <span class="text-sm text-primary font-bold tracking-wider uppercase">Pro Tier</span>
+            <div class="flex items-baseline gap-1 mt-4">
+              <span class="text-4xl font-extrabold text-white font-poppins">$19</span>
+              <span class="text-gray-400 text-xs font-semibold">/ month</span>
+            </div>
+            <p class="text-gray-200 text-sm mt-4 leading-relaxed">Deep optimization tools for dedicated health tracking.</p>
+            <ul class="space-y-4 mt-8 border-t border-white/10 pt-6 text-sm text-gray-200">
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Infinite AI Workout Splits
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Barcode Calorie Log Scanner
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Fitbit / Wearable Auto-Sync
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Weekly Progress Analytics
+              </li>
+            </ul>
+          </div>
+          <button onclick="switchToApp()" class="w-full py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
+            Get Started Now
+          </button>
+        </div>
+
+        <!-- Plan 3: Premium -->
+        <div class="p-8 bg-white border border-gray-200/60 rounded-3xl flex flex-col justify-between space-y-8 shadow-sm hover:shadow-lg transition-all duration-300 fade-in-on-scroll text-navy">
+          <div>
+            <span class="text-sm text-gray-400 font-bold tracking-wider uppercase">Premium Tier</span>
+            <div class="flex items-baseline gap-1 mt-4">
+              <span class="text-4xl font-extrabold text-navy font-poppins">$49</span>
+              <span class="text-gray-400 text-xs font-semibold">/ month</span>
+            </div>
+            <p class="text-gray-500 text-sm mt-4 leading-relaxed">Highest tier execution combining voice AI coaching.</p>
+            <ul class="space-y-4 mt-8 border-t border-gray-100 pt-6 text-sm text-gray-600">
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Everything in Pro Tier
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> AI Voice Coach Calling
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> Meal Recipe Adjuster
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check" class="w-4 h-4 text-primary"></i> 24/7 Priority Support
+              </li>
+            </ul>
+          </div>
+          <button onclick="switchToApp()" class="w-full py-3 border border-gray-200 hover:border-primary text-gray-700 hover:text-white font-bold rounded-xl hover:bg-primary transition-all shadow-sm">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-white border-t border-gray-200/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center space-y-4 mb-16 fade-in-on-scroll">
+          <h2 class="font-poppins font-extrabold text-3xl sm:text-4xl text-navy">
+            Transformations <span class="text-primary">That Speak</span>
+          </h2>
+          <p class="text-gray-500 max-w-2xl mx-auto text-base font-medium">
+            Read from active subscribers who optimized daily training split systems using our AI engine.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="p-8 bg-white border border-gray-200/60 rounded-3xl space-y-4 hover:shadow-lg transition-all duration-300 shadow-sm fade-in-on-scroll text-navy">
+            <div class="flex items-center gap-1 text-primary">
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed italic">
+              "The custom AI Workout Planner inside HealthifyYou adapt perfectly to my fluctuating schedule. I have increased my squat threshold dramatically in just 5 weeks!"
+            </p>
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-bold text-white text-xs shadow-sm">
+                SM
+              </div>
+              <div>
+                <h4 class="text-navy font-bold text-sm">Sarah Miller</h4>
+                <p class="text-gray-400 text-xs font-medium">Product Designer</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-8 bg-white border border-gray-200/60 rounded-3xl space-y-4 hover:shadow-lg transition-all duration-300 shadow-sm fade-in-on-scroll text-navy">
+            <div class="flex items-center gap-1 text-primary">
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed italic">
+              "The automatic meal macro distributions saved me hours of calculation. I'm down 12 pounds while maintaining muscle density. Outstanding app shell."
+            </p>
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-white text-xs shadow-sm">
+                DK
+              </div>
+              <div>
+                <h4 class="text-navy font-bold text-sm">David Kim</h4>
+                <p class="text-gray-400 text-xs font-medium">Software Architect</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-8 bg-white border border-gray-200/60 rounded-3xl space-y-4 hover:shadow-lg transition-all duration-300 shadow-sm fade-in-on-scroll text-navy">
+            <div class="flex items-center gap-1 text-primary">
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-primary"></i>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed italic">
+              "Connecting my wearable Fitbit stats was seamless. The AI Chatbot coach literally adapts my daily cardio quotas whenever my recovery sleep indicators drop."
+            </p>
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-600 flex items-center justify-center font-bold text-white text-xs shadow-sm">
+                ER
+              </div>
+              <div>
+                <h4 class="text-navy font-bold text-sm">Elena Rostova</h4>
+                <p class="text-gray-400 text-xs font-medium">Aesthetic Athlete</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="py-20 max-w-7xl mx-auto px-6 fade-in-on-scroll">
+      <div class="p-12 bg-gradient-to-r from-[#1A1A2E] to-[#252542] rounded-3xl relative overflow-hidden shadow-xl shadow-gray-200/30">
+        <!-- Abstract graphics -->
+        <div class="absolute right-0 top-0 w-96 h-96 bg-white/5 rounded-full filter blur-3xl translate-x-1/3 -translate-y-1/3"></div>
+        
+        <div class="relative z-10 max-w-2xl space-y-6">
+          <h2 class="font-poppins font-extrabold text-3xl sm:text-4xl text-white">
+            Take Control of Your Fitness Journey Today
+          </h2>
+          <p class="text-gray-200/90 text-base sm:text-lg">
+            Deploy hyper-adaptive food diaries, wearable synchronization tools, and workout splits customized explicitly for your physiognomy.
+          </p>
+          <button onclick="switchToApp()" class="px-8 py-4 bg-primary text-white hover:bg-primary/90 font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-105 transition-all">
+            Get Started For Free
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A2E] border-t border-white/5 py-16 text-sm text-gray-300">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-12 gap-8 mb-12">
+        <div class="col-span-2 md:col-span-4 space-y-4">
+          <a href="#" class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-sm">
+              HY
+            </div>
+            <span class="font-poppins font-bold text-lg text-white">HealthifyYou</span>
+          </a>
+          <p class="text-xs leading-relaxed max-w-xs text-gray-400">
+            A comprehensive, next-generation AI health analytics platform adapting calories and exercises dynamically.
+          </p>
+          <div class="flex items-center gap-4 text-gray-400">
+            <a href="#" class="hover:text-primary transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="hover:text-primary transition-colors"><i data-lucide="github" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+
+        <div class="col-span-1 md:col-span-2 space-y-4">
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase">Product</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="#features" class="hover:text-primary transition-colors">Features</a></li>
+            <li><a href="#pricing" class="hover:text-primary transition-colors">Pricing</a></li>
+            <li><a href="#how-it-works" class="hover:text-primary transition-colors">How it Works</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-1 md:col-span-2 space-y-4">
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase">Resources</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="#" class="hover:text-primary transition-colors">Wearable Partners</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Privacy Shield</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Developer API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-2 md:col-span-4 space-y-4">
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase">Stay Updated</h4>
+          <p class="text-xs text-gray-400">Subscribe for custom macro recipes and health tips.</p>
+          <form onsubmit="event.preventDefault(); alert('Subscribed!');" class="flex gap-2">
+            <input type="email" placeholder="Your email" required class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs w-full text-white placeholder:text-gray-500 focus:outline-none focus:border-primary/50 transition-colors">
+            <button class="px-4 py-2 bg-primary text-white font-bold text-xs rounded-lg hover:bg-primary/90 transition-colors">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <p>&copy; 2026 HealthifyYou Technologies Inc. All rights reserved.</p>
+        <div class="flex gap-6 text-gray-400">
+          <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-primary transition-colors">Cookies Policy</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================ -->
+  <!--        VIEW 1.5 — AUTH & ONBOARDING          -->
+  <!-- ============================================ -->
+  <div id="view-auth" class="hidden min-h-screen bg-gradient-to-b from-[#1A1A2E] via-[#252542] to-[#1A1A2E] flex items-center justify-center p-4 sm:p-6 md:p-10 relative overflow-hidden transition-opacity duration-300">
+    <!-- Glow Blobs for Auth -->
+    <div class="absolute top-1/4 left-1/4 w-[300px] h-[300px] rounded-full bg-primary/5 glow-blob"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-accent/5 glow-blob"></div>
+
+    <!-- Login Card -->
+    <div id="card-login" class="relative z-10 w-full max-w-md bg-white border border-gray-200/60 rounded-3xl p-8 shadow-2xl space-y-6 animate-fade-in">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 bg-gradient-to-tr from-primary to-accent rounded-2xl flex items-center justify-center text-navy font-bold text-2xl shadow-md shadow-primary/10 mx-auto transform hover:scale-105 transition-transform">
+          <i data-lucide="shield-check" class="w-8 h-8 text-navy"></i>
+        </div>
+        <h2 class="font-poppins font-extrabold text-3xl text-navy">Healthify<span class="text-primary font-extrabold">You</span></h2>
+        <p class="text-gray-500 text-sm font-semibold">Your AI Health Companion</p>
+      </div>
+
+      <p class="text-xs text-gray-400 text-center leading-relaxed">
+        Join our next-generation personal health engine to streamline workouts, track macros, and master your meals.
+      </p>
+
+      <div class="space-y-3 pt-2">
+        <!-- Sign in with Google -->
+        <button onclick="signInWithGoogle()" class="w-full flex items-center justify-center gap-3 px-6 py-3.5 bg-white border border-gray-200 hover:border-gray-300 text-gray-700 font-bold text-sm rounded-xl hover:bg-gray-50 transition-all shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Sign in with Google
+        </button>
+
+        <!-- Continue as Guest -->
+        <button onclick="continueAsGuest()" class="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-bold text-sm rounded-xl hover:bg-primary/90 transition-all shadow-md shadow-primary/10">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          Continue as Guest
+        </button>
+      </div>
+
+      <div class="text-center text-[10px] text-gray-400">
+        By continuing, you agree to our <a href="#" class="underline">Terms</a> and <a href="#" class="underline">Privacy Policy</a>.
+      </div>
+    </div>
+
+    <!-- Onboarding Wizard Card -->
+    <div id="card-onboarding" class="hidden relative z-10 w-full max-w-2xl bg-white border border-gray-200/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade-in">
+      <!-- Onboarding header with progress bar -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Onboarding Wizard</span>
+          </div>
+          <span id="onboarding-step-label" class="text-xs font-bold text-primary font-mono bg-primary/10 px-2.5 py-1 rounded-full">Step 1 of 4</span>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden border border-gray-200">
+          <div id="onboarding-progress" class="bg-primary h-full rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <!-- ONBOARDING FORM / WIZARD STEPS -->
+      <form id="onboarding-form" onsubmit="event.preventDefault();" class="space-y-6">
+        
+        <!-- STEP 1: BASICS -->
+        <div id="onboarding-step-1" class="space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold text-navy">Let's get to know you</h3>
+            <p class="text-xs text-gray-400">Enter your basic identification details to set up your profile.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Full Name</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                  <i data-lucide="user" class="w-4 h-4"></i>
+                </span>
+                <input type="text" id="ob-name" required placeholder="John Doe" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:border-primary focus:bg-white transition-all text-navy font-semibold">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Date of Birth</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                  </span>
+                  <input type="date" id="ob-dob" required class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:border-primary focus:bg-white transition-all text-navy font-semibold">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Gender</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" onclick="setGender('Male')" id="gender-male" class="py-3 px-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center gap-1">
+                    <i data-lucide="user-round" class="w-4 h-4 text-blue-500"></i>
+                    Male
+                  </button>
+                  <button type="button" onclick="setGender('Female')" id="gender-female" class="py-3 px-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center gap-1">
+                    <i data-lucide="user-round" class="w-4 h-4 text-pink-500"></i>
+                    Female
+                  </button>
+                  <button type="button" onclick="setGender('Other')" id="gender-other" class="py-3 px-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center gap-1">
+                    <i data-lucide="user-round" class="w-4 h-4 text-purple-500"></i>
+                    Other
+                  </button>
+                </div>
+                <input type="hidden" id="ob-gender" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: BODY -->
+        <div id="onboarding-step-2" class="hidden space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold text-navy">Body Dimensions</h3>
+            <p class="text-xs text-gray-400">Specify your height and weight to calculate your body mass index.</p>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Weight Input Card -->
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Current Weight</label>
+                <!-- Toggle Unit -->
+                <div class="inline-flex p-0.5 bg-gray-200 rounded-lg text-xs">
+                  <button type="button" onclick="setWeightUnit('kg')" id="weight-unit-kg" class="px-2.5 py-1 font-bold rounded-md bg-white text-navy transition-all shadow-sm">kg</button>
+                  <button type="button" onclick="setWeightUnit('lb')" id="weight-unit-lb" class="px-2.5 py-1 font-bold rounded-md text-gray-500 hover:text-navy transition-all">lb</button>
+                </div>
+              </div>
+              <div class="relative">
+                <input type="number" step="0.1" id="ob-weight" required oninput="calculateBMIFromForm()" placeholder="70" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base font-extrabold text-navy">
+                <span id="weight-unit-indicator" class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-gray-400 text-sm">kg</span>
+              </div>
+            </div>
+
+            <!-- Height Input Card -->
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Current Height</label>
+                <!-- Toggle Unit -->
+                <div class="inline-flex p-0.5 bg-gray-200 rounded-lg text-xs">
+                  <button type="button" onclick="setHeightUnit('cm')" id="height-unit-cm" class="px-2.5 py-1 font-bold rounded-md bg-white text-navy transition-all shadow-sm">cm</button>
+                  <button type="button" onclick="setHeightUnit('ft')" id="height-unit-ft" class="px-2.5 py-1 font-bold rounded-md text-gray-500 hover:text-navy transition-all">ft/in</button>
+                </div>
+              </div>
+              
+              <!-- CM Input -->
+              <div id="height-cm-container" class="relative">
+                <input type="number" step="0.1" id="ob-height-cm" oninput="calculateBMIFromForm()" placeholder="175" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-base font-extrabold text-navy">
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-gray-400 text-sm">cm</span>
+              </div>
+
+              <!-- FT Input (hidden by default) -->
+              <div id="height-ft-container" class="hidden grid grid-cols-2 gap-2">
+                <div class="relative">
+                  <input type="number" id="ob-height-ft-ft" oninput="calculateBMIFromForm()" placeholder="5" class="w-full pl-4 pr-8 py-3 bg-white border border-gray-200 rounded-xl text-base font-extrabold text-navy">
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-gray-400 text-sm">ft</span>
+                </div>
+                <div class="relative">
+                  <input type="number" id="ob-height-ft-in" oninput="calculateBMIFromForm()" placeholder="9" class="w-full pl-4 pr-8 py-3 bg-white border border-gray-200 rounded-xl text-base font-extrabold text-navy">
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-gray-400 text-sm">in</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BMI Calculation Display -->
+          <div id="bmi-display-box" class="hidden p-6 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 animate-fade-in">
+            <div class="space-y-1 text-center sm:text-left">
+              <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Calculated Body Mass Index</span>
+              <div class="flex items-baseline justify-center sm:justify-start gap-2">
+                <h3 id="bmi-value-large" class="text-3xl font-extrabold text-navy font-poppins">22.8</h3>
+                <span id="bmi-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-full">Normal Weight</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 max-w-sm text-center sm:text-right leading-relaxed">
+              Based on your inputs, your BMI classification is <strong id="bmi-meaning" class="text-navy">Healthy</strong>. This determines calorie multiplier thresholds.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 3: GOALS -->
+        <div id="onboarding-step-3" class="hidden space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold text-navy">Physical Fitness Goals</h3>
+            <p class="text-xs text-gray-400">Select your active workout objective and target baseline markers.</p>
+          </div>
+
+          <!-- Goals Cards Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <button type="button" onclick="selectGoal('Lose Weight')" id="goal-lose" class="p-3 border border-gray-200 rounded-2xl hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center text-center gap-2 group">
+              <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-red-500 group-hover:scale-105 transition-transform"><i data-lucide="trending-down" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-navy">Lose Weight</span>
+            </button>
+            <button type="button" onclick="selectGoal('Build Muscle')" id="goal-muscle" class="p-3 border border-gray-200 rounded-2xl hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center text-center gap-2 group">
+              <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center text-orange-500 group-hover:scale-105 transition-transform"><i data-lucide="dumbbell" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-navy">Build Muscle</span>
+            </button>
+            <button type="button" onclick="selectGoal('Stay Fit')" id="goal-fit" class="p-3 border border-gray-200 rounded-2xl hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center text-center gap-2 group">
+              <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center text-green-500 group-hover:scale-105 transition-transform"><i data-lucide="heart" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-navy">Stay Fit</span>
+            </button>
+            <button type="button" onclick="selectGoal('Improve Endurance')" id="goal-endurance" class="p-3 border border-gray-200 rounded-2xl hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center text-center gap-2 group">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-500 group-hover:scale-105 transition-transform"><i data-lucide="activity" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-navy">Endurance</span>
+            </button>
+            <button type="button" onclick="selectGoal('Gain Weight')" id="goal-gain" class="p-3 border border-gray-200 rounded-2xl hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center text-center gap-2 group">
+              <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-purple-500 group-hover:scale-105 transition-transform"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-navy">Gain Weight</span>
+            </button>
+          </div>
+          <input type="hidden" id="ob-goal" required>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Target Weight</label>
+              <div class="relative">
+                <input type="number" step="0.1" id="ob-target-weight" required placeholder="65" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:border-primary focus:bg-white transition-all text-navy font-semibold text-center">
+                <span id="target-weight-unit-indicator" class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-gray-400 text-sm">kg</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Timeline</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="setTimeline('1 month')" id="timeline-1" class="py-3 px-1 border border-gray-200 rounded-xl text-[11px] font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all text-center">1 Mo</button>
+                <button type="button" onclick="setTimeline('3 months')" id="timeline-3" class="py-3 px-1 border border-gray-200 rounded-xl text-[11px] font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all text-center">3 Mo</button>
+                <button type="button" onclick="setTimeline('6 months')" id="timeline-6" class="py-3 px-1 border border-gray-200 rounded-xl text-[11px] font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all text-center">6 Mo</button>
+                <button type="button" onclick="setTimeline('12 months')" id="timeline-12" class="py-3 px-1 border border-gray-200 rounded-xl text-[11px] font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all text-center">12 Mo</button>
+              </div>
+              <input type="hidden" id="ob-timeline" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Activity Level</label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <button type="button" onclick="setActivityLevel('Sedentary')" id="activity-sedentary" class="p-2.5 border border-gray-200 rounded-xl hover:border-primary/50 hover:bg-gray-50 transition-all text-center flex flex-col items-center gap-1 group">
+                <span class="text-xs font-extrabold text-navy">Sedentary</span>
+                <span class="text-[9px] text-gray-400 font-medium leading-tight">Desk job, little exercise</span>
+              </button>
+              <button type="button" onclick="setActivityLevel('Light')" id="activity-light" class="p-2.5 border border-gray-200 rounded-xl hover:border-primary/50 hover:bg-gray-50 transition-all text-center flex flex-col items-center gap-1 group">
+                <span class="text-xs font-extrabold text-navy">Light</span>
+                <span class="text-[9px] text-gray-400 font-medium leading-tight">1-3 days light exercise</span>
+              </button>
+              <button type="button" onclick="setActivityLevel('Moderate')" id="activity-moderate" class="p-2.5 border border-gray-200 rounded-xl hover:border-primary/50 hover:bg-gray-50 transition-all text-center flex flex-col items-center gap-1 group">
+                <span class="text-xs font-extrabold text-navy">Moderate</span>
+                <span class="text-[9px] text-gray-400 font-medium leading-tight">3-5 days active workout</span>
+              </button>
+              <button type="button" onclick="setActivityLevel('Very Active')" id="activity-very" class="p-2.5 border border-gray-200 rounded-xl hover:border-primary/50 hover:bg-gray-50 transition-all text-center flex flex-col items-center gap-1 group">
+                <span class="text-xs font-extrabold text-navy">Very Active</span>
+                <span class="text-[9px] text-gray-400 font-medium leading-tight">6-7 days hard workout</span>
+              </button>
+              <button type="button" onclick="setActivityLevel('Athlete')" id="activity-athlete" class="p-2.5 border border-gray-200 rounded-xl hover:border-primary/50 hover:bg-gray-50 transition-all text-center flex flex-col items-center gap-1 group">
+                <span class="text-xs font-extrabold text-navy">Athlete</span>
+                <span class="text-[9px] text-gray-400 font-medium leading-tight">Elite training daily</span>
+              </button>
+            </div>
+            <input type="hidden" id="ob-activity" required>
+          </div>
+        </div>
+
+        <!-- STEP 4: LIFESTYLE -->
+        <div id="onboarding-step-4" class="hidden space-y-6">
+          <div class="space-y-1">
+            <h3 class="text-lg font-bold text-navy">Lifestyle Preferences</h3>
+            <p class="text-xs text-gray-400">Identify nutritional habits, allergies, and cellular hydration targets.</p>
+          </div>
+
+          <!-- Dietary preference chips -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider">Dietary Preferences</label>
+            <div id="dietary-chips-container" class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleDietaryPref('No Preference')" id="diet-no-pref" class="ob-diet-chip px-4 py-2 border border-primary bg-primary/10 text-primary rounded-xl text-xs font-bold transition-all">No Preference</button>
+              <button type="button" onclick="toggleDietaryPref('Vegetarian')" id="diet-veg" class="ob-diet-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Vegetarian</button>
+              <button type="button" onclick="toggleDietaryPref('Vegan')" id="diet-vegan" class="ob-diet-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Vegan</button>
+              <button type="button" onclick="toggleDietaryPref('Keto')" id="diet-keto" class="ob-diet-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Keto</button>
+              <button type="button" onclick="toggleDietaryPref('Paleo')" id="diet-paleo" class="ob-diet-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Paleo</button>
+              <button type="button" onclick="toggleDietaryPref('Gluten-Free')" id="diet-gluten" class="ob-diet-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Gluten-Free</button>
+            </div>
+          </div>
+
+          <!-- Allergies chips -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider">Allergies</label>
+            <div id="allergies-chips-container" class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleAllergy('None')" id="allergy-none" class="ob-allergy-chip px-4 py-2 border border-primary bg-primary/10 text-primary rounded-xl text-xs font-bold transition-all">None</button>
+              <button type="button" onclick="toggleAllergy('Nuts')" id="allergy-nuts" class="ob-allergy-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Nuts</button>
+              <button type="button" onclick="toggleAllergy('Dairy')" id="allergy-dairy" class="ob-allergy-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Dairy</button>
+              <button type="button" onclick="toggleAllergy('Gluten')" id="allergy-gluten" class="ob-allergy-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Gluten</button>
+              <button type="button" onclick="toggleAllergy('Soy')" id="allergy-soy" class="ob-allergy-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Soy</button>
+              <button type="button" onclick="toggleAllergy('Eggs')" id="allergy-eggs" class="ob-allergy-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all">Eggs</button>
+            </div>
+          </div>
+
+          <!-- Water goal slider -->
+          <div class="space-y-2 p-4 bg-gray-50 border border-gray-200 rounded-2xl">
+            <div class="flex items-center justify-between text-xs">
+              <label class="font-bold text-gray-500 uppercase tracking-wider">Daily Hydration Goal</label>
+              <span id="ob-water-value" class="font-bold text-primary text-sm font-mono">2.5 Liters</span>
+            </div>
+            <input type="range" id="ob-water" min="1.0" max="5.0" step="0.1" value="2.5" oninput="updateObWaterLabel()" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary">
+          </div>
+        </div>
+
+        <!-- ONBOARDING SUMMARY CARD (Step 4 completion state) -->
+        <div id="onboarding-summary" class="hidden p-6 bg-gradient-to-tr from-navy to-[#252542] text-white rounded-3xl space-y-6 shadow-xl animate-fade-in relative overflow-hidden">
+          <div class="absolute right-0 top-0 w-32 h-32 bg-primary/5 rounded-full filter blur-2xl"></div>
+          
+          <div class="space-y-2 text-center border-b border-white/10 pb-4">
+            <h3 class="text-2xl font-extrabold text-white">Your Profile is Ready!</h3>
+            <p class="text-xs text-gray-300">Our core AI health engines have formulated your targets:</p>
+          </div>
+
+          <!-- Main calculated stats -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 bg-white/5 border border-white/10 rounded-2xl text-center space-y-1">
+              <span class="text-[9px] text-gray-400 font-bold uppercase tracking-wider block">Daily Caloric Target</span>
+              <h4 id="calc-calories" class="text-2xl font-extrabold text-primary font-poppins">2,428 <span class="text-xs text-gray-300 font-normal">kcal</span></h4>
+            </div>
+            <div class="p-4 bg-white/5 border border-white/10 rounded-2xl text-center space-y-1">
+              <span class="text-[9px] text-gray-400 font-bold uppercase tracking-wider block">Target Hydration</span>
+              <h4 id="calc-water" class="text-2xl font-extrabold text-emerald-400 font-poppins">2.5 <span class="text-xs text-gray-300 font-normal">Liters</span></h4>
+            </div>
+          </div>
+
+          <!-- Macro distribution split -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-gray-300">Macro Allocation Split</span>
+              <span class="text-primary">30% P / 45% C / 25% F</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-3 bg-white/5 border border-white/10 rounded-xl text-center">
+                <span class="text-[9px] text-gray-400 font-bold uppercase block mb-1">Protein</span>
+                <span id="calc-macro-protein" class="text-sm font-extrabold text-primary font-mono">182g</span>
+              </div>
+              <div class="p-3 bg-white/5 border border-white/10 rounded-xl text-center">
+                <span class="text-[9px] text-gray-400 font-bold uppercase block mb-1">Carbs</span>
+                <span id="calc-macro-carbs" class="text-sm font-extrabold text-amber-400 font-mono">273g</span>
+              </div>
+              <div class="p-3 bg-white/5 border border-white/10 rounded-xl text-center">
+                <span class="text-[9px] text-gray-400 font-bold uppercase block mb-1">Fats</span>
+                <span id="calc-macro-fats" class="text-sm font-extrabold text-pink-400 font-mono">67g</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Details listing -->
+          <div class="bg-black/20 p-4 rounded-2xl space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-gray-400">BMI Index:</span> <strong id="summary-bmi">24.2 (Normal)</strong></div>
+            <div class="flex justify-between"><span class="text-gray-400">Goal:</span> <strong id="summary-goal">Build Muscle</strong></div>
+            <div class="flex justify-between"><span class="text-gray-400">Timeline:</span> <strong id="summary-timeline">6 months</strong></div>
+            <div class="flex justify-between"><span class="text-gray-400">Activity Level:</span> <strong id="summary-activity">Moderate Activity</strong></div>
+            <div class="flex justify-between"><span class="text-gray-400">Dietary Profile:</span> <strong id="summary-diet" class="text-right max-w-[180px] truncate">No Preference</strong></div>
+          </div>
+        </div>
+
+        <!-- NAVIGATION CONTROLS FOR WIZARD -->
+        <div id="onboarding-nav-controls" class="flex gap-4 border-t border-gray-100 pt-6">
+          <button type="button" onclick="prevOnboardingStep()" id="btn-ob-prev" class="hidden flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm rounded-xl transition-colors">
+            Back
+          </button>
+          <button type="button" onclick="nextOnboardingStep()" id="btn-ob-next" class="flex-1 py-3 bg-primary text-white font-bold text-sm rounded-xl hover:bg-primary/90 transition-colors">
+            Next Step
+          </button>
+          <button type="button" onclick="finishOnboarding()" id="btn-ob-finish" class="hidden flex-1 py-3 bg-primary text-white font-bold text-sm rounded-xl hover:bg-primary/90 transition-all shadow-md shadow-primary/15 animate-pulse">
+            Start My Journey
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!--               VIEW 2 — APP SHELL             -->
+  <!-- ============================================ -->
+  <div id="view-app" class="hidden min-h-screen bg-[#F8F9FA] text-gray-800 flex flex-col md:flex-row transition-opacity duration-300">
+    
+    <!-- Sidebar / Navigation (Desktop Layout) -->
+    <aside class="hidden md:flex flex-col w-64 bg-white text-[#1A1A2E] border-r border-gray-200/60 fixed h-full z-30">
+      <div class="p-6 h-20 flex items-center justify-between border-b border-gray-100">
+        <a href="#" class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-sm">
+            <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="font-poppins font-bold text-lg text-navy">HealthifyYou</span>
+        </a>
+      </div>
+
+      <!-- Navigation tabs -->
+      <nav class="flex-1 px-4 py-6 space-y-2">
+        <button onclick="switchTab('dashboard')" id="btn-tab-dashboard" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-primary bg-primary/15 transition-all text-left">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          Dashboard
+        </button>
+        <button onclick="switchTab('workouts')" id="btn-tab-workouts" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-500 hover:text-navy hover:bg-gray-100 transition-all text-left">
+          <i data-lucide="dumbbell" class="w-5 h-5"></i>
+          Workouts
+        </button>
+        <button onclick="switchTab('meals')" id="btn-tab-meals" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-500 hover:text-navy hover:bg-gray-100 transition-all text-left">
+          <i data-lucide="apple" class="w-5 h-5"></i>
+          Meals
+        </button>
+        <button onclick="switchTab('ai-coach')" id="btn-tab-ai-coach" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-500 hover:text-navy hover:bg-gray-100 transition-all text-left">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+          AI Coach
+        </button>
+        <button onclick="switchTab('profile')" id="btn-tab-profile" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-500 hover:text-navy hover:bg-gray-100 transition-all text-left">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          Profile
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-6 border-t border-gray-100 space-y-4">
+        <div class="flex items-center gap-3">
+          <div id="sidebar-avatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-bold text-white text-xs shadow-sm select-none">
+            AM
+          </div>
+          <div>
+            <h5 id="sidebar-user-name" class="text-sm font-semibold text-navy">Alex Mercer</h5>
+            <span id="sidebar-user-tier" class="text-xs text-primary font-bold uppercase tracking-wider">Pro Tier</span>
+          </div>
+        </div>
+        <button onclick="logoutToLanding()" class="w-full flex items-center justify-center gap-2 py-2.5 bg-gray-50 hover:bg-red-50 hover:text-red-600 border border-gray-200 hover:border-red-200 text-gray-600 rounded-xl text-xs font-bold transition-all">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Nav Bar (Bottom Navigation) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 h-16 flex items-center justify-around z-40 px-2 shadow-lg shadow-gray-200/50">
+      <button onclick="switchTab('dashboard')" id="mobile-btn-dashboard" class="flex flex-col items-center justify-center flex-1 py-1 text-primary">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold mt-1">Dashboard</span>
+      </button>
+      <button onclick="switchTab('workouts')" id="mobile-btn-workouts" class="flex flex-col items-center justify-center flex-1 py-1 text-gray-400">
+        <i data-lucide="dumbbell" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold mt-1">Workouts</span>
+      </button>
+      <button onclick="switchTab('meals')" id="mobile-btn-meals" class="flex flex-col items-center justify-center flex-1 py-1 text-gray-400">
+        <i data-lucide="apple" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold mt-1">Meals</span>
+      </button>
+      <button onclick="switchTab('ai-coach')" id="mobile-btn-ai-coach" class="flex flex-col items-center justify-center flex-1 py-1 text-gray-400">
+        <i data-lucide="cpu" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold mt-1">Coach</span>
+      </button>
+      <button onclick="switchTab('profile')" id="mobile-btn-profile" class="flex flex-col items-center justify-center flex-1 py-1 text-gray-400">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold mt-1">Profile</span>
+      </button>
+    </nav>
+
+    <!-- App Main Area -->
+    <main class="flex-1 md:ml-64 p-6 md:p-10 pb-24 md:pb-10 min-h-screen">
+      
+      <!-- App Header / Top bar -->
+      <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-200">
+        <div>
+          <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest">Active Workspace</span>
+          <h1 id="app-workspace-title" class="text-2xl font-bold text-gray-800 font-poppins mt-1">Health Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <!-- Notification Bell -->
+          <div class="relative cursor-pointer p-2 bg-white rounded-xl shadow-sm border border-gray-200 text-gray-600 hover:text-primary hover:border-primary transition-all">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+          </div>
+          <!-- Tiny user profile picture -->
+          <div id="mobile-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-bold text-navy text-sm shadow-sm md:hidden select-none cursor-pointer" onclick="switchTab('profile')">
+            AM
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <div id="tab-dashboard" class="space-y-8 animate-fade-in">
+        <p id="dash-greeting-text" class="text-sm text-gray-500 -mt-6">Welcome back, Alex! Here is your personalized physiological checklist overview.</p>
+
+        <!-- Mini Stats Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Today's Steps</span>
+              <h3 class="text-lg md:text-xl font-extrabold text-navy font-poppins">7,420 <span class="text-xs text-gray-400 font-normal">/ 10k</span></h3>
+            </div>
+            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary"><i data-lucide="footprints" class="w-5 h-5"></i></div>
+          </div>
+          <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Kcal Expended</span>
+              <h3 class="text-lg md:text-xl font-extrabold text-navy font-poppins">428 kcal</h3>
+            </div>
+            <div class="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center text-navy"><i data-lucide="flame" class="w-5 h-5"></i></div>
+          </div>
+          <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Logged Hydration</span>
+              <h3 id="dash-water-label" class="text-lg md:text-xl font-extrabold text-navy font-poppins">1,250 ml</h3>
+            </div>
+            <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600"><i data-lucide="droplet" class="w-5 h-5"></i></div>
+          </div>
+          <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Sleep Recovery</span>
+              <h3 class="text-lg md:text-xl font-extrabold text-navy font-poppins">84% <span class="text-xs text-primary font-bold">Good</span></h3>
+            </div>
+            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600"><i data-lucide="moon" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+
+        <!-- Dashboard Widgets Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Box 1: Daily Activity Overview (Dashed Placeholder) -->
+          <div class="lg:col-span-8 p-6 bg-white border border-gray-200 rounded-2xl shadow-sm relative flex flex-col justify-between min-h-[320px]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                  <i data-lucide="trending-up" class="w-5 h-5 text-primary"></i>
+                  Daily Activity Overview
+                </h3>
+                <span class="text-[10px] text-gray-400 font-semibold tracking-wide bg-gray-100 px-2 py-1 rounded">VIRTUALIZED CHART</span>
+              </div>
+              <p class="text-xs text-gray-500 mb-6">Visual tracking models documenting steps, sleep, and fitness milestones across 7-day windows.</p>
+              
+              <!-- Dashed Border Placeholder Graphics -->
+              <div class="border-2 border-dashed border-gray-200 rounded-xl p-8 flex flex-col items-center justify-center text-center gap-3">
+                <i data-lucide="bar-chart-2" class="w-10 h-10 text-gray-300 animate-pulse"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-gray-400">Activity Progression Engine</h5>
+                  <p class="text-[11px] text-gray-400 max-w-sm mt-1">Real-time vector graphs tracking muscle output trends will load here once wearable logs accumulate.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Box 2: AI Health Score & Insights -->
+          <div class="lg:col-span-4 p-6 bg-white border border-gray-200 rounded-2xl shadow-sm flex flex-col justify-between min-h-[320px]">
+            <div>
+              <h3 class="text-base font-bold text-navy flex items-center gap-2 mb-2">
+                <i data-lucide="cpu" class="w-5 h-5 text-primary"></i>
+                AI Health Insights
+              </h3>
+              <p class="text-xs text-gray-500 mb-6">Real-time physiological adjustments based on connected wearables.</p>
+
+              <!-- Radial dial / SVG mockup -->
+              <div class="flex flex-col items-center justify-center space-y-4">
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                  <!-- SVG Circle ring -->
+                  <svg class="w-full h-full transform -rotate-90">
+                    <circle cx="56" cy="56" r="48" class="text-gray-100" stroke-width="8" stroke="currentColor" fill="transparent"/>
+                    <circle cx="56" cy="56" r="48" class="text-primary" stroke-dasharray="301.6" stroke-dashoffset="45.2" stroke-width="8" stroke-linecap="round" stroke="currentColor" fill="transparent"/>
+                  </svg>
+                  <div class="absolute text-center">
+                    <span class="text-2xl font-extrabold text-navy font-poppins">85</span>
+                    <span class="text-[10px] text-gray-400 block -mt-1">of 100</span>
+                  </div>
+                </div>
+                <div class="p-3 bg-primary/5 rounded-xl border border-primary/10 text-center text-xs text-navy font-medium max-w-[220px]">
+                  "Your sleep quality improved by 12% last night. Take a 30-min walk today to maintain cardiorespiratory recovery."
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Box 3: Hydration Tracker Card (Interactive) -->
+          <div class="lg:col-span-12 p-6 bg-white border border-gray-200 rounded-2xl shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                  <i data-lucide="droplet" class="w-5 h-5 text-primary"></i>
+                  Hydration Tracker & Reminders
+                </h3>
+                <p class="text-xs text-gray-400 mt-1">Interactively add logs to meet your 2,500 ml daily target.</p>
+              </div>
+              
+              <!-- Quick Log Button controls -->
+              <div class="flex items-center gap-3">
+                <button onclick="logWater(250)" class="px-4 py-2 bg-primary/10 hover:bg-primary hover:text-navy text-primary text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="plus" class="w-4 h-4"></i> +250 ml
+                </button>
+                <button onclick="logWater(500)" class="px-4 py-2 bg-primary text-navy font-bold text-xs rounded-xl hover:bg-accent transition-colors flex items-center gap-1.5 shadow-md">
+                  <i data-lucide="plus" class="w-4 h-4"></i> +500 ml
+                </button>
+                <button onclick="resetWater()" class="p-2 border border-gray-200 text-gray-400 hover:text-red-500 rounded-xl hover:border-red-500/25 transition-all" title="Reset Logs">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Water Bar Progress -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span id="hydration-percentage-text" class="text-gray-500">Progress: <strong class="text-navy">50%</strong> achieved</span>
+                <span id="hydration-ratio-text" class="font-bold text-primary font-mono">1,250 ml / 2,500 ml</span>
+              </div>
+              <div class="w-full bg-gray-100 h-4 rounded-full overflow-hidden shadow-inner border border-gray-200">
+                <div id="hydration-bar" class="bg-gradient-to-r from-emerald-400 to-primary h-full rounded-full transition-all duration-500" style="width: 50%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: WORKOUTS ==================== -->
+      <div id="tab-workouts" class="hidden space-y-8 animate-fade-in">
+        <p class="text-sm text-gray-500 -mt-6">Dynamic training programs adapted to your daily physical profiles.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Box 1: AI Suggested Workout (Interactive list + Live Timer) -->
+          <div class="lg:col-span-8 p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-6">
+            <div class="flex items-center justify-between flex-wrap gap-4 border-b border-gray-100 pb-4">
+              <div>
+                <span class="px-2.5 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full uppercase tracking-wider">AI Suggested Today</span>
+                <h3 class="text-lg font-bold text-navy mt-1">Push A — Core Strength & Hypertrophy</h3>
+              </div>
+              
+              <!-- Timer box -->
+              <div class="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl px-4 py-2">
+                <span id="workout-timer-label" class="font-mono font-bold text-navy tracking-widest text-lg">00:00</span>
+                <button onclick="toggleWorkoutTimer()" id="btn-timer-ctrl" class="p-1.5 bg-primary hover:bg-accent text-navy rounded-lg transition-colors flex items-center justify-center">
+                  <i data-lucide="play" id="icon-timer-ctrl" class="w-4 h-4 fill-navy"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Exercises List -->
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100 hover:border-primary/25 transition-colors">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center text-xs font-bold text-navy font-poppins">1</div>
+                  <div>
+                    <h5 class="text-xs sm:text-sm font-bold text-navy">Barbell Squats</h5>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Primary Quadriceps Compounding</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-navy">4 Sets</span>
+                  <p class="text-[10px] text-gray-400">8, 8, 6, 6 Reps</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100 hover:border-primary/25 transition-colors">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center text-xs font-bold text-navy font-poppins">2</div>
+                  <div>
+                    <h5 class="text-xs sm:text-sm font-bold text-navy">Incline Dumbbell Bench</h5>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Upper Pectorals Target</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-navy">3 Sets</span>
+                  <p class="text-[10px] text-gray-400">10, 10, 8 Reps</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100 hover:border-primary/25 transition-colors">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center text-xs font-bold text-navy font-poppins">3</div>
+                  <div>
+                    <h5 class="text-xs sm:text-sm font-bold text-navy">Seated Arnold Press</h5>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Deltoids Lateral & Anterior</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-navy">3 Sets</span>
+                  <p class="text-[10px] text-gray-400">12, 10, 8 Reps</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-100 hover:border-primary/25 transition-colors">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center text-xs font-bold text-navy font-poppins">4</div>
+                  <div>
+                    <h5 class="text-xs sm:text-sm font-bold text-navy">Dumbbell Lateral Raises</h5>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Lateral Deltoids Burnout</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-semibold text-navy">4 Sets</span>
+                  <p class="text-[10px] text-gray-400">15, 12, 12, 10 Reps</p>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="alert('Workout logged! Good job matching macros today.'); stopWorkoutTimer();" class="w-full py-3 bg-primary text-navy font-bold rounded-xl hover:bg-accent transition-all shadow-md">
+              Complete Workout
+            </button>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6">
+            <!-- Box 2: Exercise Library (Dashed Placeholder) -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-primary"></i>
+                Exercise Library
+              </h3>
+              <p class="text-xs text-gray-500">Access tutorial videos and specific form instructions.</p>
+              
+              <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2.5">
+                <i data-lucide="search" class="w-8 h-8 text-gray-300"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-gray-400">500+ Exercise Tutorials</h5>
+                  <p class="text-[10px] text-gray-400 mt-1">Video links and target muscle analytics will load dynamically here.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box 3: Workout History (Dashed Placeholder) -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="history" class="w-5 h-5 text-primary"></i>
+                Workout History
+              </h3>
+              <p class="text-xs text-gray-500">View performance metrics and logs from prior sessions.</p>
+              
+              <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2.5">
+                <i data-lucide="calendar" class="w-8 h-8 text-gray-300"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-gray-400">Chronological Logs</h5>
+                  <p class="text-[10px] text-gray-400 mt-1">Calendar graphs tracking volume density per week will render here.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: MEALS ==================== -->
+      <div id="tab-meals" class="hidden space-y-8 animate-fade-in">
+        <p class="text-sm text-gray-500 -mt-6">Manage nutritional macros and customize automatic recipe lists.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Box 1: AI Meal Plan Generator -->
+          <div class="lg:col-span-8 p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-6">
+            <h3 class="text-base font-bold text-navy flex items-center gap-2">
+              <i data-lucide="soup" class="w-5 h-5 text-primary"></i>
+              AI Tailored Meal Plan
+            </h3>
+
+            <!-- Meals Breakdown -->
+            <div class="space-y-4">
+              <div class="p-4 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center">
+                <div class="space-y-1">
+                  <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Breakfast</span>
+                  <h4 class="text-sm font-bold text-navy">Spinach & Mushroom Omelette</h4>
+                  <p class="text-xs text-gray-400">3 Whole Eggs, 50g Spinach, 30g Feta Cheese</p>
+                </div>
+                <span class="text-xs font-mono font-bold text-primary bg-primary/5 px-2.5 py-1 rounded">380 kcal</span>
+              </div>
+
+              <div class="p-4 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center">
+                <div class="space-y-1">
+                  <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Lunch</span>
+                  <h4 class="text-sm font-bold text-navy">Quinoa Bowl with Seared Chicken Chest</h4>
+                  <p class="text-xs text-gray-400">150g Breast Fillet, 100g Cooked Quinoa, Steamed Broccoli</p>
+                </div>
+                <span class="text-xs font-mono font-bold text-primary bg-primary/5 px-2.5 py-1 rounded">540 kcal</span>
+              </div>
+
+              <div class="p-4 bg-gray-50 border border-gray-100 rounded-xl flex justify-between items-center">
+                <div class="space-y-1">
+                  <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Dinner</span>
+                  <h4 class="text-sm font-bold text-navy">Grilled Wild Salmon & Asparagus</h4>
+                  <p class="text-xs text-gray-400">180g Salmon Cutlet, Baked Sweet Potatoes, Olive Oil Drizzle</p>
+                </div>
+                <span class="text-xs font-mono font-bold text-primary bg-primary/5 px-2.5 py-1 rounded">620 kcal</span>
+              </div>
+            </div>
+
+            <!-- Interactivity: Custom meal ingredient grocery list -->
+            <div class="space-y-3 border-t border-gray-100 pt-6">
+              <h4 class="text-xs font-bold text-navy uppercase tracking-wider">Interactive Grocery Checklist</h4>
+              <p class="text-[11px] text-gray-400">Check ingredients as you source them for dinner meal preparation:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2.5 bg-gray-50 border border-gray-100 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                  <input type="checkbox" class="accent-primary rounded">
+                  <span class="text-gray-600">Fresh Whole Eggs (Dozen)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 bg-gray-50 border border-gray-100 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                  <input type="checkbox" class="accent-primary rounded">
+                  <span class="text-gray-600">Boneless Chicken Breast (500g)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 bg-gray-50 border border-gray-100 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                  <input type="checkbox" class="accent-primary rounded">
+                  <span class="text-gray-600">Wild Atlantic Salmon Fillets</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 bg-gray-50 border border-gray-100 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                  <input type="checkbox" class="accent-primary rounded">
+                  <span class="text-gray-600">Organic Sweet Potatoes (1kg)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6">
+            <!-- Box 2: Calorie Intake Breakdown (Dashed Placeholder) -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="pie-chart" class="w-5 h-5 text-primary"></i>
+                Macro Breakdown
+              </h3>
+              <p class="text-xs text-gray-500">Analysis of daily carbohydrate, protein, and fat allocations.</p>
+              
+              <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2.5">
+                <i data-lucide="donut" class="w-8 h-8 text-gray-300"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-gray-400">Macronutrient Distributions</h5>
+                  <p class="text-[10px] text-gray-400 mt-1">Carbs (40%), Protein (35%), Fats (25%) visual ring will load here.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box 3: Saved Recipes (Dashed Placeholder) -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="star" class="w-5 h-5 text-primary"></i>
+                Saved Recipes
+              </h3>
+              <p class="text-xs text-gray-500">Access custom recipe instructions flagged in your planner.</p>
+              
+              <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2.5">
+                <i data-lucide="chef-hat" class="w-8 h-8 text-gray-300"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-gray-400">Culinary Library</h5>
+                  <p class="text-[10px] text-gray-400 mt-1">Personal recipe books saved via the AI Generator will load here.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: AI COACH ==================== -->
+      <div id="tab-ai-coach" class="hidden space-y-8 animate-fade-in">
+        <p class="text-sm text-gray-500 -mt-6">Submit queries directly to your personal trainer and nutritionist assistant.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Box 1: Interactive Chat Messenger -->
+          <div class="lg:col-span-8 p-6 bg-white border border-gray-200 rounded-2xl shadow-sm flex flex-col justify-between h-[480px]">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary relative">
+                  <i data-lucide="cpu" class="w-5 h-5"></i>
+                  <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white"></span>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-navy">AI Coach Messenger</h4>
+                  <p class="text-xs text-gray-400">Online — Powered by HealthifyYou Intelligence</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-primary bg-primary/5 border border-primary/25 px-2 py-1 rounded font-bold uppercase tracking-wide">ACTIVE SESSION</span>
+            </div>
+
+            <!-- Chat logs window -->
+            <div id="chat-logs" class="flex-1 overflow-y-auto py-4 space-y-4 pr-1 text-sm">
+              <!-- AI Coach initial welcome -->
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <div class="bg-gray-100 text-gray-800 p-3 rounded-2xl rounded-tl-none max-w-[80%] shadow-sm">
+                  Hello Alex! I am your AI Health Coach. Ask me anything about your Push workout routines, hydration allocations, or custom sweet potato food swaps today!
+                </div>
+              </div>
+            </div>
+
+            <!-- Typing indicator (hidden by default) -->
+            <div id="chat-typing" class="hidden flex items-center gap-2 text-xs text-gray-400 px-10 pb-2">
+              <i data-lucide="loader" class="w-3.5 h-3.5 animate-spin"></i>
+              AI Coach is formulating response...
+            </div>
+
+            <!-- Inputs container -->
+            <form onsubmit="handleChatSubmit(event)" class="flex gap-2 border-t border-gray-100 pt-3">
+              <input type="text" id="chat-input" placeholder="Type workout queries (e.g. 'workout', 'diet', 'hi')..." required class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-navy placeholder:text-gray-400">
+              <button type="submit" class="px-5 py-3 bg-primary text-navy font-bold rounded-xl hover:bg-accent transition-all flex items-center justify-center shadow-md">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6">
+            <!-- Box 2: Voice Coach Integration -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="mic" class="w-5 h-5 text-primary"></i>
+                Voice Coach Integration
+              </h3>
+              <p class="text-xs text-gray-500">Real-time voice calls for continuous training feedback during sets.</p>
+              
+              <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2.5">
+                <i data-lucide="phone" class="w-8 h-8 text-gray-300"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-gray-400">Hands-Free Coaching</h5>
+                  <p class="text-[10px] text-gray-400 mt-1">Direct audio channel link to your AI Coach will authorize in subsequent releases.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box 3: Wearable Sync Status -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="activity" class="w-5 h-5 text-primary"></i>
+                Wearable Connection
+              </h3>
+              <p class="text-xs text-gray-500">Check active synchronization channels for your personal fitness devices.</p>
+              
+              <!-- Mock Connection lists -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-2.5 bg-gray-50 border border-gray-200 rounded-lg">
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="w-2 h-2 bg-primary rounded-full"></span>
+                    <span class="font-bold text-navy">Fitbit Wearable</span>
+                  </div>
+                  <span class="text-[10px] text-gray-400 font-semibold uppercase">Connected</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 bg-gray-50 border border-gray-200 rounded-lg">
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="w-2 h-2 bg-gray-300 rounded-full"></span>
+                    <span class="text-gray-400 font-medium">Apple Health</span>
+                  </div>
+                  <button onclick="alert('OAuth redirect flow initiated to connect Apple Health.')" class="text-[10px] text-primary font-bold hover:underline">Connect</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 5: PROFILE ==================== -->
+      <div id="tab-profile" class="hidden space-y-8 animate-fade-in">
+        <p class="text-sm text-gray-500 -mt-6">Review your physiological stats, memberships, and notification systems.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Profile Card -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-6">
+              <!-- Avatar -->
+              <div id="profile-avatar" class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-bold text-navy text-2xl shadow-lg shadow-primary/10 select-none shrink-0">
+                AM
+              </div>
+              <!-- Meta Info -->
+              <div class="flex-1 space-y-4 text-center sm:text-left">
+                <div>
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <h2 id="profile-user-name" class="text-lg font-bold text-navy font-poppins">Alex Mercer</h2>
+                    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded-full text-[10px] font-bold uppercase tracking-wider">Pro Tier</span>
+                  </div>
+                  <p id="profile-meta-text" class="text-xs text-gray-400 mt-0.5">Member since August 2025 • alex.mercer@healthifyyou.com</p>
+                </div>
+
+                <!-- Weight metrics BMI -->
+                <div class="grid grid-cols-3 gap-2 py-3 px-4 bg-gray-50 border border-gray-100 rounded-xl max-w-sm mx-auto sm:mx-0">
+                  <div class="text-center">
+                    <span class="text-[10px] text-gray-400 block uppercase font-bold">Weight</span>
+                    <h4 id="profile-weight-label" class="text-sm font-bold text-navy">78 kg</h4>
+                  </div>
+                  <div class="text-center border-x border-gray-200">
+                    <span class="text-[10px] text-gray-400 block uppercase font-bold">Height</span>
+                    <h4 id="profile-height-label" class="text-sm font-bold text-navy">180 cm</h4>
+                  </div>
+                  <div class="text-center">
+                    <span class="text-[10px] text-gray-400 block uppercase font-bold">BMI Rating</span>
+                    <h4 id="profile-bmi-label" class="text-sm font-bold text-primary font-poppins">24.1 <span class="text-[10px] text-gray-400 block font-normal -mt-0.5">Normal</span></h4>
+                  </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex items-center justify-center sm:justify-start gap-3 pt-2">
+                  <button onclick="logoutToLanding()" class="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 border border-red-100 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="log-out" class="w-4 h-4"></i> Log Out of Session
+                  </button>
+                  <button onclick="alert('Profile changes logged successfully!')" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-semibold transition-colors">
+                    Edit Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Onboarding Plan Card -->
+            <div id="profile-plan-card" class="hidden p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4 animate-fade-in">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-primary w-5 h-5"></i>
+                Your Personalized AI Health Plan
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 bg-gray-50 border border-gray-100 rounded-xl space-y-1">
+                  <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Target Calories</span>
+                  <h4 id="profile-plan-calories" class="text-lg font-extrabold text-navy">2,428 kcal / day</h4>
+                  <div class="text-[10px] text-gray-500">Macros: <span id="profile-plan-macros">30% P / 45% C / 25% F</span></div>
+                </div>
+                <div class="p-4 bg-gray-50 border border-gray-100 rounded-xl space-y-1">
+                  <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Daily Hydration Target</span>
+                  <h4 id="profile-plan-water" class="text-lg font-extrabold text-navy">2,500 ml</h4>
+                  <div class="text-[10px] text-gray-500">Tracked interactively on your dashboard</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2">
+                <div class="p-3 bg-gray-50 border border-gray-100 rounded-xl">
+                  <span class="text-gray-400 block mb-0.5">Primary Fitness Goal</span>
+                  <strong id="profile-plan-goal" class="text-navy">Build Muscle</strong>
+                </div>
+                <div class="p-3 bg-gray-50 border border-gray-100 rounded-xl">
+                  <span class="text-gray-400 block mb-0.5">Target Weight</span>
+                  <strong id="profile-plan-target-weight" class="text-navy">82 kg</strong>
+                </div>
+                <div class="p-3 bg-gray-50 border border-gray-100 rounded-xl">
+                  <span class="text-gray-400 block mb-0.5">Activity Multiplier</span>
+                  <strong id="profile-plan-activity" class="text-navy">Moderate</strong>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                <div class="p-3 bg-gray-50 border border-gray-100 rounded-xl">
+                  <span class="text-gray-400 block mb-0.5">Dietary Profile</span>
+                  <strong id="profile-plan-diet" class="text-navy font-bold">No Preference</strong>
+                </div>
+                <div class="p-3 bg-gray-50 border border-gray-100 rounded-xl">
+                  <span class="text-gray-400 block mb-0.5">Known Allergies</span>
+                  <strong id="profile-plan-allergies" class="text-navy font-bold">None</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box 1: Notification Preferences -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="bell" class="w-5 h-5 text-primary"></i>
+                Notification Preferences
+              </h3>
+              <p class="text-xs text-gray-500">Enable reminders to hit calorie margins and hydration targets.</p>
+              
+              <!-- Toggle checklist -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-3.5 bg-gray-50 border border-gray-100 rounded-xl">
+                  <div>
+                    <h5 class="text-xs font-bold text-navy">Workout Reminders</h5>
+                    <p class="text-[10px] text-gray-400 mt-0.5">Push notify 30 minutes before workout schedules.</p>
+                  </div>
+                  <input type="checkbox" checked class="w-4 h-4 accent-primary cursor-pointer">
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 bg-gray-50 border border-gray-100 rounded-xl">
+                  <div>
+                    <h5 class="text-xs font-bold text-navy">Meal Times Alerts</h5>
+                    <p class="text-[10px] text-gray-400 mt-0.5">Log calorie margins post core breakfast and dinner splits.</p>
+                  </div>
+                  <input type="checkbox" checked class="w-4 h-4 accent-primary cursor-pointer">
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 bg-gray-50 border border-gray-100 rounded-xl">
+                  <div>
+                    <h5 class="text-xs font-bold text-navy">Hydration Targets</h5>
+                    <p class="text-[10px] text-gray-400 mt-0.5">Alerts every 2 hours when logged water drops below quota ratios.</p>
+                  </div>
+                  <input type="checkbox" class="w-4 h-4 accent-primary cursor-pointer">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6">
+            <!-- Box 2: Premium Membership settings (Dashed) -->
+            <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-navy flex items-center gap-2">
+                <i data-lucide="credit-card" class="w-5 h-5 text-primary"></i>
+                Membership Billing
+              </h3>
+              <p class="text-xs text-gray-500">Maintain Pro Plan configurations and payment schedules.</p>
+              
+              <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center text-center gap-2.5">
+                <i data-lucide="lock" class="w-8 h-8 text-gray-300"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-gray-400">Payment Gateway Integrations</h5>
+                  <p class="text-[10px] text-gray-400 mt-1">Stripe billing channels and invoices will load securely here once integrated.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============================================ -->
+  <!--               JAVASCRIPT ENGINE              -->
+  <!-- ============================================ -->
+  <script>
+    // ============================================
+    //         ONBOARDING STATE & METHODS
+    // ============================================
+    let currentStep = 1;
+    let selectedGender = "";
+    let weightUnit = "kg";
+    let heightUnit = "cm";
+    let selectedGoal = "";
+    let selectedTimeline = "";
+    let selectedActivityLevel = "";
+    let selectedDietaryPrefs = ["No Preference"];
+    let selectedAllergies = ["None"];
+    let calculatedProfile = null;
+
+    // Initialize Lucide Icons on document load
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      setupScrollAnimations();
+
+      // Check if user is logged in
+      const profile = localStorage.getItem("userProfile");
+      if (profile) {
+        try {
+          const parsed = JSON.parse(profile);
+          applyProfileToApp(parsed);
+          
+          // Show app immediately bypassing landing page
+          viewLanding.classList.add("hidden");
+          viewApp.classList.remove("hidden");
+          viewApp.classList.add("opacity-100");
+          switchTab('dashboard');
+        } catch (e) {
+          console.error("Failed to parse user profile", e);
+        }
+      }
+    });
+
+    // Mobile Hamburger Menu toggle mechanism
+    const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    mobileMenuToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      mobileMenu.classList.toggle("flex");
+    });
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.add("hidden");
+      mobileMenu.classList.remove("flex");
+    }
+
+    // Scroll spy or Sticky Header adjustments on scroll
+    window.addEventListener("scroll", () => {
+      const header = document.querySelector("header");
+      if (window.scrollY > 50) {
+        header.classList.add("bg-navy/95", "shadow-xl", "py-4");
+        header.classList.remove("py-5");
+      } else {
+        header.classList.remove("bg-navy/95", "shadow-xl", "py-4");
+        header.classList.add("py-5");
+      }
+    });
+
+    // Scroll Animation observer setup
+    function setupScrollAnimations() {
+      const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
+      
+      const observerOptions = {
+        root: null,
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in-active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      fadeElements.forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // ============================================
+    //         VIEW SWITCHER LOGIC
+    // ============================================
+    const viewLanding = document.getElementById("view-landing");
+    const viewApp = document.getElementById("view-app");
+
+    function switchToApp() {
+      const profile = localStorage.getItem("userProfile");
+      if (profile) {
+        try {
+          applyProfileToApp(JSON.parse(profile));
+        } catch (e) {
+          console.error(e);
+        }
+        viewLanding.classList.add("opacity-0");
+        setTimeout(() => {
+          viewLanding.classList.add("hidden");
+          viewApp.classList.remove("hidden");
+          viewApp.classList.add("opacity-100");
+          window.scrollTo(0, 0);
+          switchTab('dashboard');
+          lucide.createIcons();
+        }, 300);
+      } else {
+        // Redirect to Auth Screen
+        viewLanding.classList.add("opacity-0");
+        const viewAuth = document.getElementById("view-auth");
+        setTimeout(() => {
+          viewLanding.classList.add("hidden");
+          viewAuth.classList.remove("hidden");
+          viewAuth.classList.add("opacity-100");
+          document.getElementById("card-login").classList.remove("hidden");
+          document.getElementById("card-onboarding").classList.add("hidden");
+          window.scrollTo(0, 0);
+          lucide.createIcons();
+        }, 300);
+      }
+    }
+
+    function logoutToLanding() {
+      // Clear localStorage session
+      localStorage.removeItem("userProfile");
+      
+      // Reset onboarding state
+      currentStep = 1;
+      selectedGender = "";
+      weightUnit = "kg";
+      heightUnit = "cm";
+      selectedGoal = "";
+      selectedTimeline = "";
+      selectedActivityLevel = "";
+      selectedDietaryPrefs = ["No Preference"];
+      selectedAllergies = ["None"];
+      calculatedProfile = null;
+      window.googleAccountInfo = null;
+
+      // Reset form controls
+      document.getElementById("onboarding-form").reset();
+      updateDietaryChipsUI();
+      updateAllergiesChipsUI();
+
+      // Reset button highlights
+      ["male", "female", "other"].forEach(g => {
+        document.getElementById(`gender-${g}`).className = "py-3 px-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center gap-1";
+      });
+      const goals = ["lose", "muscle", "fit", "endurance", "gain"];
+      goals.forEach(g => {
+        document.getElementById(`goal-${g}`).className = "p-3 border border-gray-200 rounded-2xl hover:border-primary/50 hover:bg-gray-50 transition-all flex flex-col items-center text-center gap-2 group";
+      });
+      const timelines = [1, 3, 6, 12];
+      timelines.forEach(t => {
+        document.getElementById(`timeline-${t}`).className = "py-3 px-1 border border-gray-200 rounded-xl text-[11px] font-bold text-gray-600 hover:border-primary/50 hover:bg-gray-50 transition-all text-center";
+      });
+      const activities = ["sedentary", "light", "moderate", "very", "athlete"];
+      activities.forEach(a => {
+        document.getElementById(`activity-${a}`).className = "p-2.5 border border-gray-200 rounded-xl hover:border-primary/50 hover:bg-gray-50 transition-all text-center flex flex-col items-center gap-1 group";
+      });
+
+      // Fade out app shell
+      viewApp.classList.add("opacity-0");
+      setTimeout(() => {
+        viewApp.classList.add("hidden");
+        viewLanding.classList.remove("hidden");
+        viewLanding.classList.add("opacity-100");
+        window.scrollTo(0, 0);
+        lucide.createIcons();
+      }, 300);
+    }
+
+    // ============================================
+    //         MOCK GOOGLE OAUTH POPUP
+    // ============================================
+    function signInWithGoogle() {
+      // Create accounts chooser layout
+      const modal = document.createElement("div");
+      modal.id = "google-oauth-modal";
+      modal.className = "fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in";
+      modal.innerHTML = `
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 space-y-6 animate-scale-up">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              <span class="text-xs font-bold text-gray-500 font-mono">Sign in with Google</span>
+            </div>
+            <button onclick="closeGoogleModal()" class="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          
+          <div class="space-y-2">
+            <h4 class="text-base font-bold text-navy">Choose an account</h4>
+            <p class="text-xs text-gray-400">to continue to <span class="font-bold text-primary">HealthifyYou</span></p>
+          </div>
+
+          <div class="space-y-2.5">
+            <!-- Account option 1 -->
+            <button onclick="selectGoogleAccount('Alex Mercer', 'alex.mercer@gmail.com', 'AM')" class="w-full flex items-center gap-3 p-3 border border-gray-100 hover:border-primary/30 hover:bg-primary/5 rounded-2xl transition-all text-left cursor-pointer">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-accent flex items-center justify-center font-bold text-white text-xs shadow-sm">
+                AM
+              </div>
+              <div class="flex-1 min-w-0">
+                <h5 class="text-xs font-bold text-navy truncate">Alex Mercer</h5>
+                <p class="text-[10px] text-gray-400 truncate">alex.mercer@gmail.com</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-gray-300"></i>
+            </button>
+
+            <!-- Account option 2 -->
+            <button onclick="selectGoogleAccount('Sarah Miller', 'sarah.miller@gmail.com', 'SM')" class="w-full flex items-center gap-3 p-3 border border-gray-100 hover:border-primary/30 hover:bg-primary/5 rounded-2xl transition-all text-left cursor-pointer">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold text-white text-xs shadow-sm">
+                SM
+              </div>
+              <div class="flex-1 min-w-0">
+                <h5 class="text-xs font-bold text-navy truncate">Sarah Miller</h5>
+                <p class="text-[10px] text-gray-400 truncate">sarah.miller@gmail.com</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-gray-300"></i>
+            </button>
+
+            <!-- Custom account option -->
+            <div class="border-t border-gray-100 pt-3">
+              <div class="space-y-2">
+                <label class="block text-[10px] font-bold text-gray-400 uppercase">Use another account</label>
+                <div class="flex gap-2">
+                  <input type="text" id="custom-google-name" placeholder="Your Name" class="flex-1 px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs text-navy focus:outline-none focus:border-primary">
+                  <button onclick="useCustomGoogleAccount()" class="px-4 py-2 bg-primary text-white font-bold text-xs rounded-xl hover:bg-primary/90 transition-colors cursor-pointer">Sign In</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <p class="text-[10px] text-gray-400 leading-relaxed text-center">
+            To continue, Google will share your name, email address, language preference, and profile picture with HealthifyYou.
+          </p>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      lucide.createIcons();
+    }
+
+    function closeGoogleModal() {
+      const modal = document.getElementById("google-oauth-modal");
+      if (modal) modal.remove();
+    }
+
+    function selectGoogleAccount(name, email, initials) {
+      closeGoogleModal();
+      document.getElementById("ob-name").value = name;
+      window.googleAccountInfo = { name, email, initials };
+      showOnboardingWizard();
+    }
+
+    function useCustomGoogleAccount() {
+      const name = document.getElementById("custom-google-name").value.trim() || "Google User";
+      const initials = name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
+      selectGoogleAccount(name, `${name.toLowerCase().replace(/\s+/g, '.')}@gmail.com`, initials);
+    }
+
+    function continueAsGuest() {
+      document.getElementById("ob-name").value = "Guest User";
+      window.googleAccountInfo = { name: "Guest User", email: "guest@healthifyyou.com", initials: "GU" };
+      showOnboardingWizard();
+    }
+
+    function showOnboardingWizard() {
+      document.getElementById("card-login").classList.add("hidden");
+      document.getElementById("card-onboarding").classList.remove("hidden");
+      currentStep = 1;
+      updateOnboardingStepVisibility();
+    }
+
+    // ============================================
+    //         ONBOARDING NAVIGATION & WIZARD
+    // ============================================
+    function setGender(gender) {
+      selectedGender = gender;
+      document.getElementById("ob-gender").value = gender;
+      
+      ["Male", "Female", "Other"].forEach(g => {
+        const btn = document.getElementById(`gender-${g.toLowerCase()}`);
+        if (g === gender) {
+          btn.classList.remove("border-gray-200", "text-gray-600");
+          btn.classList.add("border-primary", "bg-primary/5", "text-primary", "ring-2", "ring-primary/20");
+        } else {
+          btn.classList.remove("border-primary", "bg-primary/5", "text-primary", "ring-2", "ring-primary/20");
+          btn.classList.add("border-gray-200", "text-gray-600");
+        }
+      });
+    }
+
+    function setWeightUnit(unit) {
+      weightUnit = unit;
+      const indicator = document.getElementById("weight-unit-indicator");
+      const targetIndicator = document.getElementById("target-weight-unit-indicator");
+      const btnKg = document.getElementById("weight-unit-kg");
+      const btnLb = document.getElementById("weight-unit-lb");
+      const weightInput = document.getElementById("ob-weight");
+      const targetWeightInput = document.getElementById("ob-target-weight");
+
+      if (unit === 'kg') {
+        indicator.innerText = "kg";
+        if (targetIndicator) targetIndicator.innerText = "kg";
+        btnKg.className = "px-2.5 py-1 font-bold rounded-md bg-white text-navy shadow-sm transition-all";
+        btnLb.className = "px-2.5 py-1 font-bold rounded-md text-gray-500 hover:text-navy transition-all";
+        if (weightInput.value) {
+          weightInput.value = (parseFloat(weightInput.value) / 2.20462).toFixed(1);
+        }
+        if (targetWeightInput && targetWeightInput.value) {
+          targetWeightInput.value = (parseFloat(targetWeightInput.value) / 2.20462).toFixed(1);
+        }
+      } else {
+        indicator.innerText = "lb";
+        if (targetIndicator) targetIndicator.innerText = "lb";
+        btnKg.className = "px-2.5 py-1 font-bold rounded-md text-gray-500 hover:text-navy transition-all";
+        btnLb.className = "px-2.5 py-1 font-bold rounded-md bg-white text-navy shadow-sm transition-all";
+        if (weightInput.value) {
+          weightInput.value = (parseFloat(weightInput.value) * 2.20462).toFixed(1);
+        }
+        if (targetWeightInput && targetWeightInput.value) {
+          targetWeightInput.value = (parseFloat(targetWeightInput.value) * 2.20462).toFixed(1);
+        }
+      }
+      calculateBMIFromForm();
+    }
+
+    function setHeightUnit(unit) {
+      heightUnit = unit;
+      const btnCm = document.getElementById("height-unit-cm");
+      const btnFt = document.getElementById("height-unit-ft");
+      const cmContainer = document.getElementById("height-cm-container");
+      const ftContainer = document.getElementById("height-ft-container");
+
+      if (unit === 'cm') {
+        btnCm.className = "px-2.5 py-1 font-bold rounded-md bg-white text-navy shadow-sm transition-all";
+        btnFt.className = "px-2.5 py-1 font-bold rounded-md text-gray-500 hover:text-navy transition-all";
+        cmContainer.classList.remove("hidden");
+        ftContainer.classList.add("hidden");
+      } else {
+        btnCm.className = "px-2.5 py-1 font-bold rounded-md text-gray-500 hover:text-navy transition-all";
+        btnFt.className = "px-2.5 py-1 font-bold rounded-md bg-white text-navy shadow-sm transition-all";
+        cmContainer.classList.add("hidden");
+        ftContainer.classList.remove("hidden");
+        
+        const cmVal = parseFloat(document.getElementById("ob-height-cm").value);
+        if (cmVal) {
+          const totalInches = cmVal / 2.54;
+          const feet = Math.floor(totalInches / 12);
+          const inches = Math.round(totalInches % 12);
+          document.getElementById("ob-height-ft-ft").value = feet;
+          document.getElementById("ob-height-ft-in").value = inches;
+        }
+      }
+      calculateBMIFromForm();
+    }
+
+    function calculateBMIFromForm() {
+      let weightInKg = 0;
+      let heightInM = 0;
+
+      const weightVal = parseFloat(document.getElementById("ob-weight").value);
+      if (!weightVal) {
+        document.getElementById("bmi-display-box").classList.add("hidden");
+        return;
+      }
+      if (weightUnit === 'kg') {
+        weightInKg = weightVal;
+      } else {
+        weightInKg = weightVal / 2.20462;
+      }
+
+      if (heightUnit === 'cm') {
+        const cmVal = parseFloat(document.getElementById("ob-height-cm").value);
+        if (!cmVal) {
+          document.getElementById("bmi-display-box").classList.add("hidden");
+          return;
+        }
+        heightInM = cmVal / 100;
+      } else {
+        const ft = parseFloat(document.getElementById("ob-height-ft-ft").value) || 0;
+        const inch = parseFloat(document.getElementById("ob-height-ft-in").value) || 0;
+        if (!ft && !inch) {
+          document.getElementById("bmi-display-box").classList.add("hidden");
+          return;
+        }
+        const totalInches = (ft * 12) + inch;
+        heightInM = totalInches * 0.0254;
+      }
+
+      if (heightInM <= 0) {
+        document.getElementById("bmi-display-box").classList.add("hidden");
+        return;
+      }
+
+      const bmi = weightInKg / (heightInM * heightInM);
+      const bmiValLarge = document.getElementById("bmi-value-large");
+      const bmiBadge = document.getElementById("bmi-badge");
+      const bmiMeaning = document.getElementById("bmi-meaning");
+      const bmiDisplayBox = document.getElementById("bmi-display-box");
+
+      bmiValLarge.innerText = bmi.toFixed(1);
+      
+      let classification = "Normal Weight";
+      let badgeClass = "bg-emerald-100 text-emerald-800 border border-emerald-200";
+      let meaningText = "Healthy";
+
+      if (bmi < 18.5) {
+        classification = "Underweight";
+        badgeClass = "bg-amber-100 text-amber-800 border border-amber-200";
+        meaningText = "Underweight";
+      } else if (bmi >= 18.5 && bmi < 25) {
+        classification = "Normal Weight";
+        badgeClass = "bg-emerald-100 text-emerald-800 border border-emerald-200";
+        meaningText = "Healthy";
+      } else if (bmi >= 25 && bmi < 30) {
+        classification = "Overweight";
+        badgeClass = "bg-orange-100 text-orange-800 border border-orange-200";
+        meaningText = "Overweight";
+      } else {
+        classification = "Obese";
+        badgeClass = "bg-red-100 text-red-800 border border-red-200";
+        meaningText = "Obese";
+      }
+
+      bmiBadge.className = `px-2.5 py-0.5 text-xs font-bold rounded-full ${badgeClass}`;
+      bmiBadge.innerText = classification;
+      bmiMeaning.innerText = meaningText;
+      bmiDisplayBox.classList.remove("hidden");
+    }
+
+    function selectGoal(goal) {
+      selectedGoal = goal;
+      document.getElementById("ob-goal").value = goal;
+
+      const goals = {
+        "Lose Weight": "goal-lose",
+        "Build Muscle": "goal-muscle",
+        "Stay Fit": "goal-fit",
+        "Improve Endurance": "goal-endurance",
+        "Gain Weight": "goal-gain"
+      };
+
+      Object.entries(goals).forEach(([g, id]) => {
+        const el = document.getElementById(id);
+        if (g === goal) {
+          el.classList.remove("border-gray-200", "bg-white");
+          el.classList.add("border-primary", "bg-primary/5", "ring-2", "ring-primary/20");
+        } else {
+          el.classList.remove("border-primary", "bg-primary/5", "ring-2", "ring-primary/20");
+          el.classList.add("border-gray-200", "bg-white");
+        }
+      });
+    }
+
+    function setTimeline(timeline) {
+      selectedTimeline = timeline;
+      document.getElementById("ob-timeline").value = timeline;
+
+      const timelines = ["1 month", "3 months", "6 months", "12 months"];
+      timelines.forEach((t) => {
+        const val = t.split(' ')[0];
+        const el = document.getElementById(`timeline-${val}`);
+        if (t === timeline) {
+          el.classList.remove("border-gray-200", "text-gray-600");
+          el.classList.add("border-primary", "bg-primary/5", "text-primary", "ring-2", "ring-primary/20");
+        } else {
+          el.classList.remove("border-primary", "bg-primary/5", "text-primary", "ring-2", "ring-primary/20");
+          el.classList.add("border-gray-200", "text-gray-600");
+        }
+      });
+    }
+
+    function setActivityLevel(level) {
+      selectedActivityLevel = level;
+      document.getElementById("ob-activity").value = level;
+
+      const levels = ["Sedentary", "Light", "Moderate", "Very Active", "Athlete"];
+      levels.forEach(lvl => {
+        const val = lvl.toLowerCase().split(' ')[0];
+        const el = document.getElementById(`activity-${val}`);
+        if (lvl === level) {
+          el.classList.remove("border-gray-200");
+          el.classList.add("border-primary", "bg-primary/5", "ring-2", "ring-primary/20");
+        } else {
+          el.classList.remove("border-primary", "bg-primary/5", "ring-2", "ring-primary/20");
+          el.classList.add("border-gray-200");
+        }
+      });
+    }
+
+    function toggleDietaryPref(pref) {
+      if (pref === "No Preference") {
+        selectedDietaryPrefs = ["No Preference"];
+      } else {
+        selectedDietaryPrefs = selectedDietaryPrefs.filter(p => p !== "No Preference");
+        if (selectedDietaryPrefs.includes(pref)) {
+          selectedDietaryPrefs = selectedDietaryPrefs.filter(p => p !== pref);
+        } else {
+          selectedDietaryPrefs.push(pref);
+        }
+        if (selectedDietaryPrefs.length === 0) {
+          selectedDietaryPrefs = ["No Preference"];
+        }
+      }
+      updateDietaryChipsUI();
+    }
+
+    function updateDietaryChipsUI() {
+      const prefs = ["No Preference", "Vegetarian", "Vegan", "Keto", "Paleo", "Gluten-Free"];
+      const ids = {
+        "No Preference": "diet-no-pref",
+        "Vegetarian": "diet-veg",
+        "Vegan": "diet-vegan",
+        "Keto": "diet-keto",
+        "Paleo": "diet-paleo",
+        "Gluten-Free": "diet-gluten"
+      };
+
+      prefs.forEach(pref => {
+        const el = document.getElementById(ids[pref]);
+        if (selectedDietaryPrefs.includes(pref)) {
+          el.className = "ob-diet-chip px-4 py-2 border border-primary bg-primary/10 text-primary rounded-xl text-xs font-bold transition-all cursor-pointer";
+        } else {
+          el.className = "ob-diet-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all cursor-pointer";
+        }
+      });
+    }
+
+    function toggleAllergy(allergy) {
+      if (allergy === "None") {
+        selectedAllergies = ["None"];
+      } else {
+        selectedAllergies = selectedAllergies.filter(a => a !== "None");
+        if (selectedAllergies.includes(allergy)) {
+          selectedAllergies = selectedAllergies.filter(a => a !== allergy);
+        } else {
+          selectedAllergies.push(allergy);
+        }
+        if (selectedAllergies.length === 0) {
+          selectedAllergies = ["None"];
+        }
+      }
+      updateAllergiesChipsUI();
+    }
+
+    function updateAllergiesChipsUI() {
+      const allergies = ["None", "Nuts", "Dairy", "Gluten", "Soy", "Eggs"];
+      const ids = {
+        "None": "allergy-none",
+        "Nuts": "allergy-nuts",
+        "Dairy": "allergy-dairy",
+        "Gluten": "allergy-gluten",
+        "Soy": "allergy-soy",
+        "Eggs": "allergy-eggs"
+      };
+
+      allergies.forEach(allergy => {
+        const el = document.getElementById(ids[allergy]);
+        if (selectedAllergies.includes(allergy)) {
+          el.className = "ob-allergy-chip px-4 py-2 border border-primary bg-primary/10 text-primary rounded-xl text-xs font-bold transition-all cursor-pointer";
+        } else {
+          el.className = "ob-allergy-chip px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 bg-white hover:border-primary hover:bg-gray-50 transition-all cursor-pointer";
+        }
+      });
+    }
+
+    function updateObWaterLabel() {
+      const val = parseFloat(document.getElementById("ob-water").value).toFixed(1);
+      document.getElementById("ob-water-value").innerText = `${val} Liters`;
+    }
+
+    function calculateAge(dobString) {
+      const birthDate = new Date(dobString);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    function calculateFinalPlan() {
+      const name = document.getElementById("ob-name").value.trim();
+      const dob = document.getElementById("ob-dob").value;
+      const gender = selectedGender;
+      
+      let weightInKg = 0;
+      const weightVal = parseFloat(document.getElementById("ob-weight").value);
+      if (weightUnit === 'kg') {
+        weightInKg = weightVal;
+      } else {
+        weightInKg = weightVal / 2.20462;
+      }
+
+      let heightInCm = 0;
+      if (heightUnit === 'cm') {
+        heightInCm = parseFloat(document.getElementById("ob-height-cm").value);
+      } else {
+        const ft = parseFloat(document.getElementById("ob-height-ft-ft").value) || 0;
+        const inch = parseFloat(document.getElementById("ob-height-ft-in").value) || 0;
+        const totalInches = (ft * 12) + inch;
+        heightInCm = totalInches * 2.54;
+      }
+
+      const age = calculateAge(dob);
+
+      // Mifflin-St Jeor Formula
+      let bmr = 0;
+      if (gender === 'Male') {
+        bmr = (10 * weightInKg) + (6.25 * heightInCm) - (5 * age) + 5;
+      } else if (gender === 'Female') {
+        bmr = (10 * weightInKg) + (6.25 * heightInCm) - (5 * age) - 161;
+      } else {
+        bmr = (10 * weightInKg) + (6.25 * heightInCm) - (5 * age) - 78;
+      }
+
+      // Activity Multipliers
+      let multiplier = 1.2;
+      if (selectedActivityLevel === 'Sedentary') multiplier = 1.2;
+      else if (selectedActivityLevel === 'Light') multiplier = 1.375;
+      else if (selectedActivityLevel === 'Moderate') multiplier = 1.55;
+      else if (selectedActivityLevel === 'Very Active') multiplier = 1.725;
+      else if (selectedActivityLevel === 'Athlete') multiplier = 1.9;
+
+      let tdee = bmr * multiplier;
+
+      // Goal adjustments
+      let goalAdjustment = 0;
+      if (selectedGoal === 'Lose Weight') goalAdjustment = -500;
+      else if (selectedGoal === 'Gain Weight' || selectedGoal === 'Build Muscle') goalAdjustment = 300;
+
+      const dailyCalories = Math.max(Math.round(tdee + goalAdjustment), 1200);
+
+      // Macros: 30% Protein (4 kcal/g), 45% Carbs (4 kcal/g), 25% Fats (9 kcal/g)
+      const proteinKcal = dailyCalories * 0.30;
+      const carbsKcal = dailyCalories * 0.45;
+      const fatsKcal = dailyCalories * 0.25;
+
+      const proteinGrams = Math.round(proteinKcal / 4);
+      const carbsGrams = Math.round(carbsKcal / 4);
+      const fatsGrams = Math.round(fatsKcal / 9);
+
+      const waterLiters = parseFloat(document.getElementById("ob-water").value);
+
+      const heightInM = heightInCm / 100;
+      const bmi = weightInKg / (heightInM * heightInM);
+      let classification = "Normal";
+      if (bmi < 18.5) classification = "Underweight";
+      else if (bmi >= 18.5 && bmi < 25) classification = "Normal";
+      else if (bmi >= 25 && bmi < 30) classification = "Overweight";
+      else classification = "Obese";
+
+      calculatedProfile = {
+        name,
+        dob,
+        gender,
+        weight: weightVal,
+        weightUnit,
+        height: heightUnit === 'cm' ? heightInCm : { ft: parseFloat(document.getElementById("ob-height-ft-ft").value), in: parseFloat(document.getElementById("ob-height-ft-in").value) },
+        heightUnit,
+        heightInCm,
+        bmi: bmi.toFixed(1),
+        bmiClassification: classification,
+        goal: selectedGoal,
+        targetWeight: parseFloat(document.getElementById("ob-target-weight").value),
+        timeline: selectedTimeline,
+        activityLevel: selectedActivityLevel,
+        dietaryPrefs: selectedDietaryPrefs,
+        allergies: selectedAllergies,
+        waterGoal: waterLiters,
+        dailyCalories,
+        macros: {
+          protein: proteinGrams,
+          carbs: carbsGrams,
+          fats: fatsGrams
+        },
+        email: window.googleAccountInfo ? window.googleAccountInfo.email : "guest@healthifyyou.com",
+        initials: window.googleAccountInfo ? window.googleAccountInfo.initials : "GU"
+      };
+
+      document.getElementById("calc-calories").innerHTML = `${dailyCalories.toLocaleString()} <span class="text-xs text-gray-300 font-normal">kcal</span>`;
+      document.getElementById("calc-water").innerHTML = `${waterLiters.toFixed(1)} <span class="text-xs text-gray-300 font-normal">Liters</span>`;
+      
+      document.getElementById("calc-macro-protein").innerText = `${proteinGrams}g`;
+      document.getElementById("calc-macro-carbs").innerText = `${carbsGrams}g`;
+      document.getElementById("calc-macro-fats").innerText = `${fatsGrams}g`;
+
+      document.getElementById("summary-bmi").innerText = `${bmi.toFixed(1)} (${classification})`;
+      document.getElementById("summary-goal").innerText = selectedGoal;
+      document.getElementById("summary-timeline").innerText = selectedTimeline;
+      document.getElementById("summary-activity").innerText = `${selectedActivityLevel} Activity`;
+      document.getElementById("summary-diet").innerText = selectedDietaryPrefs.join(", ");
+    }
+
+    function updateOnboardingStepVisibility() {
+      document.getElementById("onboarding-step-1").classList.add("hidden");
+      document.getElementById("onboarding-step-2").classList.add("hidden");
+      document.getElementById("onboarding-step-3").classList.add("hidden");
+      document.getElementById("onboarding-step-4").classList.add("hidden");
+      document.getElementById("onboarding-summary").classList.add("hidden");
+
+      const btnPrev = document.getElementById("btn-ob-prev");
+      const btnNext = document.getElementById("btn-ob-next");
+      const btnFinish = document.getElementById("btn-ob-finish");
+
+      if (currentStep === 1) {
+        btnPrev.classList.add("hidden");
+        btnNext.classList.remove("hidden");
+        btnFinish.classList.add("hidden");
+        document.getElementById("onboarding-step-1").classList.remove("hidden");
+        document.getElementById("onboarding-step-label").innerText = "Step 1 of 4";
+        document.getElementById("onboarding-progress").style.width = "25%";
+      } else if (currentStep === 2) {
+        btnPrev.classList.remove("hidden");
+        btnNext.classList.remove("hidden");
+        btnFinish.classList.add("hidden");
+        document.getElementById("onboarding-step-2").classList.remove("hidden");
+        document.getElementById("onboarding-step-label").innerText = "Step 2 of 4";
+        document.getElementById("onboarding-progress").style.width = "50%";
+      } else if (currentStep === 3) {
+        btnPrev.classList.remove("hidden");
+        btnNext.classList.remove("hidden");
+        btnFinish.classList.add("hidden");
+        document.getElementById("onboarding-step-3").classList.remove("hidden");
+        document.getElementById("onboarding-step-label").innerText = "Step 3 of 4";
+        document.getElementById("onboarding-progress").style.width = "75%";
+      } else if (currentStep === 4) {
+        btnPrev.classList.remove("hidden");
+        btnNext.classList.remove("hidden");
+        btnFinish.classList.add("hidden");
+        document.getElementById("onboarding-step-4").classList.remove("hidden");
+        document.getElementById("onboarding-step-label").innerText = "Step 4 of 4";
+        document.getElementById("onboarding-progress").style.width = "100%";
+      } else if (currentStep === 5) {
+        btnPrev.classList.remove("hidden");
+        btnNext.classList.add("hidden");
+        btnFinish.classList.remove("hidden");
+        document.getElementById("onboarding-summary").classList.remove("hidden");
+        document.getElementById("onboarding-step-label").innerText = "Summary Target Plan";
+        document.getElementById("onboarding-progress").style.width = "100%";
+        calculateFinalPlan();
+      }
+      lucide.createIcons();
+    }
+
+    function prevOnboardingStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateOnboardingStepVisibility();
+      }
+    }
+
+    function nextOnboardingStep() {
+      if (currentStep === 1) {
+        const name = document.getElementById("ob-name").value.trim();
+        const dob = document.getElementById("ob-dob").value;
+        if (!name || !dob || !selectedGender) {
+          alert("Please fill in your name, birth date, and choose a gender.");
+          return;
+        }
+      } else if (currentStep === 2) {
+        const weight = parseFloat(document.getElementById("ob-weight").value);
+        let heightValid = false;
+        if (heightUnit === 'cm') {
+          heightValid = !!parseFloat(document.getElementById("ob-height-cm").value);
+        } else {
+          heightValid = !!(parseFloat(document.getElementById("ob-height-ft-ft").value) || parseFloat(document.getElementById("ob-height-ft-in").value));
+        }
+        if (!weight || !heightValid) {
+          alert("Please fill in a valid weight and height.");
+          return;
+        }
+      } else if (currentStep === 3) {
+        const targetW = parseFloat(document.getElementById("ob-target-weight").value);
+        if (!selectedGoal || !targetW || !selectedTimeline || !selectedActivityLevel) {
+          alert("Please pick a fitness goal, enter a target weight, select a timeline, and your activity level.");
+          return;
+        }
+      }
+      
+      currentStep++;
+      updateOnboardingStepVisibility();
+    }
+
+    function finishOnboarding() {
+      if (!calculatedProfile) return;
+      localStorage.setItem("userProfile", JSON.stringify(calculatedProfile));
+      applyProfileToApp(calculatedProfile);
+
+      const viewAuth = document.getElementById("view-auth");
+      viewAuth.classList.add("opacity-0");
+      setTimeout(() => {
+        viewAuth.classList.add("hidden");
+        viewApp.classList.remove("hidden");
+        viewApp.classList.add("opacity-100");
+        window.scrollTo(0, 0);
+        switchTab('dashboard');
+        lucide.createIcons();
+      }, 300);
+    }
+
+    function applyProfileToApp(profile) {
+      if (!profile) return;
+
+      waterGoal = profile.waterGoal * 1000; 
+      updateHydrationUI();
+
+      document.getElementById("sidebar-user-name").innerText = profile.name;
+      document.getElementById("sidebar-avatar").innerText = profile.initials;
+      document.getElementById("sidebar-user-tier").innerText = profile.email.includes("guest") ? "Free Tier" : "Pro Tier";
+
+      document.getElementById("mobile-avatar").innerText = profile.initials;
+      document.getElementById("dash-greeting-text").innerText = `Welcome back, ${profile.name}! Here is your personalized physiological checklist overview.`;
+
+      const chatLogs = document.getElementById("chat-logs");
+      if (chatLogs) {
+        chatLogs.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center shrink-0">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+            </div>
+            <div class="bg-gray-100 text-gray-800 p-3 rounded-2xl rounded-tl-none max-w-[80%] shadow-sm">
+              Hello ${profile.name}! I am your AI Health Coach. Ask me anything about your ${profile.goal} routines, hydration allocations, or custom meal plans today!
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("profile-avatar").innerText = profile.initials;
+      document.getElementById("profile-user-name").innerText = profile.name;
+      document.getElementById("profile-meta-text").innerText = `Member since July 2026 • ${profile.email}`;
+      
+      const heightLabel = profile.heightUnit === 'cm' ? `${profile.heightInCm} cm` : `${profile.height.ft} ft ${profile.height.in} in`;
+      document.getElementById("profile-weight-label").innerText = `${profile.weight} ${profile.weightUnit}`;
+      document.getElementById("profile-height-label").innerText = heightLabel;
+      document.getElementById("profile-bmi-label").innerHTML = `${profile.bmi} <span class="text-[10px] text-gray-400 block font-normal -mt-0.5">${profile.bmiClassification}</span>`;
+
+      document.getElementById("profile-plan-card").classList.remove("hidden");
+      document.getElementById("profile-plan-calories").innerText = `${profile.dailyCalories.toLocaleString()} kcal / day`;
+      document.getElementById("profile-plan-macros").innerText = `30% P (${profile.macros.protein}g) / 45% C (${profile.macros.carbs}g) / 25% F (${profile.macros.fats}g)`;
+      document.getElementById("profile-plan-water").innerText = `${(profile.waterGoal * 1000).toLocaleString()} ml`;
+      
+      document.getElementById("profile-plan-goal").innerText = profile.goal;
+      document.getElementById("profile-plan-target-weight").innerText = `${profile.targetWeight} ${profile.weightUnit}`;
+      document.getElementById("profile-plan-activity").innerText = profile.activityLevel;
+      document.getElementById("profile-plan-diet").innerText = profile.dietaryPrefs.join(", ");
+      document.getElementById("profile-plan-allergies").innerText = profile.allergies.join(", ");
+
+      lucide.createIcons();
+    }
+
+    // ============================================
+    //         APP SHELL TAB SYSTEM
+    // ============================================
+    const tabs = ['dashboard', 'workouts', 'meals', 'ai-coach', 'profile'];
+    const appWorkspaceTitle = document.getElementById("app-workspace-title");
+
+    function switchTab(targetTab) {
+      // Hide all panels
+      tabs.forEach(tab => {
+        document.getElementById(`tab-${tab}`).classList.add("hidden");
+        
+        // Remove active class states from sidebar desktop buttons
+        const desktopBtn = document.getElementById(`btn-tab-${tab}`);
+        if (desktopBtn) {
+          desktopBtn.classList.remove("text-primary", "bg-primary/15");
+          desktopBtn.classList.add("text-gray-500", "hover:text-navy", "hover:bg-gray-100");
+        }
+
+        // Remove active class states from mobile bottom nav buttons
+        const mobileBtn = document.getElementById(`mobile-btn-${tab}`);
+        if (mobileBtn) {
+          mobileBtn.classList.remove("text-primary");
+          mobileBtn.classList.add("text-gray-400");
+        }
+      });
+
+      // Show targeted panel
+      document.getElementById(`tab-${targetTab}`).classList.remove("hidden");
+
+      // Update workspace header title label
+      const formattedTitle = targetTab.charAt(0).toUpperCase() + targetTab.slice(1).replace('-', ' ');
+      appWorkspaceTitle.innerText = `${formattedTitle} Panel`;
+
+      // Assign active states to sidebar buttons
+      const activeDesktopBtn = document.getElementById(`btn-tab-${targetTab}`);
+      if (activeDesktopBtn) {
+        activeDesktopBtn.classList.add("text-primary", "bg-primary/15");
+        activeDesktopBtn.classList.remove("text-gray-500", "hover:text-navy", "hover:bg-gray-100");
+      }
+
+      // Assign active states to mobile nav buttons
+      const activeMobileBtn = document.getElementById(`mobile-btn-${targetTab}`);
+      if (activeMobileBtn) {
+        activeMobileBtn.classList.add("text-primary");
+        activeMobileBtn.classList.remove("text-gray-400");
+      }
+
+      // Refresh icons in case of dynamically injected content
+      lucide.createIcons();
+    }
+
+    // ============================================
+    //         HYDRATION LOGGER (INTERACTIVE)
+    // ============================================
+    let waterLogged = 1250;
+    let waterGoal = 2500;
+    
+    const dashWaterLabel = document.getElementById("dash-water-label");
+    const hydrationRatioText = document.getElementById("hydration-ratio-text");
+    const hydrationPercentageText = document.getElementById("hydration-percentage-text");
+    const hydrationBar = document.getElementById("hydration-bar");
+
+    function logWater(amount) {
+      waterLogged = Math.min(waterLogged + amount, 5000); // Caps out at 5 liters
+      updateHydrationUI();
+    }
+
+    function resetWater() {
+      waterLogged = 0;
+      updateHydrationUI();
+    }
+
+    function updateHydrationUI() {
+      dashWaterLabel.innerText = `${waterLogged.toLocaleString()} ml`;
+      hydrationRatioText.innerText = `${waterLogged.toLocaleString()} ml / ${waterGoal.toLocaleString()} ml`;
+      
+      const percentage = Math.min(Math.round((waterLogged / waterGoal) * 100), 100);
+      hydrationPercentageText.innerHTML = `Progress: <strong class="text-navy">${percentage}%</strong> achieved`;
+      hydrationBar.style.width = `${percentage}%`;
+    }
+
+    // ============================================
+    //         WORKOUT LIVE TIMER (INTERACTIVE)
+    // ============================================
+    let timerInterval = null;
+    let timerSeconds = 0;
+    let isTimerRunning = false;
+
+    const timerLabel = document.getElementById("workout-timer-label");
+    const btnTimerCtrl = document.getElementById("btn-timer-ctrl");
+    const iconTimerCtrl = document.getElementById("icon-timer-ctrl");
+
+    function toggleWorkoutTimer() {
+      if (isTimerRunning) {
+        stopWorkoutTimer();
+      } else {
+        startWorkoutTimer();
+      }
+    }
+
+    function startWorkoutTimer() {
+      isTimerRunning = true;
+      btnTimerCtrl.classList.remove("bg-primary");
+      btnTimerCtrl.classList.add("bg-red-500", "hover:bg-red-600");
+      iconTimerCtrl.setAttribute("data-lucide", "pause");
+      iconTimerCtrl.classList.remove("text-navy");
+      iconTimerCtrl.classList.add("text-white");
+      lucide.createIcons();
+
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+        const secs = (timerSeconds % 60).toString().padStart(2, '0');
+        timerLabel.innerText = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function stopWorkoutTimer() {
+      isTimerRunning = false;
+      clearInterval(timerInterval);
+      btnTimerCtrl.classList.remove("bg-red-500", "hover:bg-red-600");
+      btnTimerCtrl.classList.add("bg-primary");
+      iconTimerCtrl.setAttribute("data-lucide", "play");
+      iconTimerCtrl.classList.remove("text-white");
+      iconTimerCtrl.classList.add("text-navy");
+      lucide.createIcons();
+    }
+
+    // ============================================
+    //         AI COACH CHATBOX BOT ENGINE
+    // ============================================
+    const chatLogs = document.getElementById("chat-logs");
+    const chatInput = document.getElementById("chat-input");
+    const chatTyping = document.getElementById("chat-typing");
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const userText = chatInput.value.trim();
+      if (!userText) return;
+
+      // Add user message to log window
+      appendChatMessage(userText, 'user');
+      chatInput.value = '';
+
+      // Trigger AI typing animation
+      chatTyping.classList.remove("hidden");
+      chatLogs.scrollTo(0, chatLogs.scrollHeight);
+
+      // Programmed dynamic smart responses
+      setTimeout(() => {
+        chatTyping.classList.add("hidden");
+        
+        let aiReplyText = "I have analyzed your request. I recommend monitoring your dynamic carbohydrate and protein margins following intense muscle stress split systems.";
+        const lowercaseInput = userText.toLowerCase();
+
+        if (lowercaseInput.includes("workout") || lowercaseInput.includes("exercise") || lowercaseInput.includes("training") || lowercaseInput.includes("push")) {
+          aiReplyText = "Your active daily Push routines target Quadriceps and Upper Pectorals. Remember to pause 90 seconds between compounding sets to optimize myofibrillar synthesis.";
+        } else if (lowercaseInput.includes("diet") || lowercaseInput.includes("food") || lowercaseInput.includes("meal") || lowercaseInput.includes("protein") || lowercaseInput.includes("calorie")) {
+          aiReplyText = "To target metabolic stability, ensure your breakfast split contains adequate amino acid profiles (minimum 30g protein). Your Spinach & Mushroom Omelette plan matches this perfectly.";
+        } else if (lowercaseInput.includes("hi") || lowercaseInput.includes("hello") || lowercaseInput.includes("hey")) {
+          let userName = "there";
+          const profileStr = localStorage.getItem("userProfile");
+          if (profileStr) {
+            try {
+              const profile = JSON.parse(profileStr);
+              userName = profile.name.split(" ")[0];
+            } catch (e) {}
+          }
+          aiReplyText = `Hello ${userName}! Hope you are hydrated and prepared for your physical training logs today. What metric split or goal target shall we optimize?`;
+        } else if (lowercaseInput.includes("wearable") || lowercaseInput.includes("fitbit") || lowercaseInput.includes("sync")) {
+          aiReplyText = "Your Fitbit is synced successfully. Last heart rate reading: 72 BPM. Sleep cycle efficiency shows normal REM distributions.";
+        }
+
+        appendChatMessage(aiReplyText, 'ai');
+        chatLogs.scrollTo(0, chatLogs.scrollHeight);
+      }, 1200);
+    }
+
+    function appendChatMessage(text, sender) {
+      const messageDiv = document.createElement("div");
+      messageDiv.className = "flex items-start gap-3 animate-fade-in";
+
+      if (sender === 'user') {
+        messageDiv.classList.add("justify-end");
+        messageDiv.innerHTML = `
+          <div class="bg-primary text-navy p-3 rounded-2xl rounded-tr-none max-w-[80%] font-semibold shadow-sm">
+            ${text}
+          </div>
+        `;
+      } else {
+        messageDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center shrink-0">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-gray-100 text-gray-800 p-3 rounded-2xl rounded-tl-none max-w-[80%] shadow-sm">
+            ${text}
+          </div>
+        `;
+      }
+
+      chatLogs.appendChild(messageDiv);
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
